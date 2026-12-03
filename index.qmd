@@ -33,7 +33,7 @@ Cada capítulo empieza con **objetivos** y **glosario**, propone una **lectura o
 
 ::: {.callout-note appearance="simple" icon="false"}
 ## Un poco de R
-En cuatro capítulos hay ejercicios muy breves de R, que se ejecutan en el navegador sin instalar nada, para ver por dentro cómo funcionan algunas herramientas: los operadores booleanos de un buscador, el formato de una referencia, la detección de coincidencias en un texto o la verificación de referencias generadas por una IA. No hace falta saber programar: el capítulo [Usar R en este libro](00-r-en-el-libro.qmd) explica lo imprescindible y todos los ejercicios tienen pista y solución.
+En cuatro capítulos hay ejercicios muy breves de R, que se resuelven en el propio libro completando huecos, sin instalar nada, para ver por dentro cómo funcionan algunas herramientas: los operadores booleanos de un buscador, el formato de una referencia, la detección de coincidencias en un texto o la verificación de referencias generadas por una IA. No hace falta saber programar: el capítulo [Usar R en este libro](00-r-en-el-libro.qmd) explica lo imprescindible y todos los ejercicios tienen pista y solución.
 :::
 
 ::: {.callout-tip appearance="simple" icon="false"}

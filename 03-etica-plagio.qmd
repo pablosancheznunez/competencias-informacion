@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Unidad 3. Uso ético de la información y plagio {#sec-u3}
 
 ::: {.callout-note appearance="default"}
@@ -80,8 +76,7 @@ En esta asignatura, el plagio o la copia en cualquier actividad supone **perder 
 
 Los programas de detección de coincidencias comparan fragmentos de palabras consecutivas. Una forma sencilla es dividir los textos en grupos de tres palabras (**trigramas**) y calcular qué proporción comparten (**similitud de Jaccard**: comunes / total distintos):
 
-```{webr}
-#| autorun: true
+```{r}
 trigramas <- function(texto) {
   p <- strsplit(tolower(gsub("[[:punct:]]", "", texto)), "\\s+")[[1]]
   unique(paste(p[-c(length(p) - 1, length(p))], p[-c(1, length(p))], p[-(1:2)]))
@@ -100,9 +95,8 @@ c(mosaico = similitud(original, mosaico), parafrasis = similitud(original, paraf
 
 Calcula la similitud entre el original y una **copia literal** (el mismo texto). ¿Qué valor esperas?
 
-```{webr}
-#| exercise: u3_copia
-#| setup: true
+```{r}
+#| include: false
 trigramas <- function(texto) {
   p <- strsplit(tolower(gsub("[[:punct:]]", "", texto)), "\\s+")[[1]]
   unique(paste(p[-c(length(p) - 1, length(p))], p[-c(1, length(p))], p[-(1:2)]))
@@ -114,33 +108,24 @@ similitud <- function(a, b) {
 original <- "La lectura lateral consiste en salir de la página para comprobar qué dicen otras fuentes sobre ella"
 ```
 
-```{webr}
-#| exercise: u3_copia
+```{.r .huecos respuestas='["copia"]'}
 copia <- original
 similitud(original, ______)
 ```
 
-::: {.hint exercise="u3_copia"}
+::: {.callout-tip collapse="true"}
+## Pista
 Compara el original con el objeto `copia`.
 :::
 
-::: {.solution exercise="u3_copia"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 copia <- original
 similitud(original, copia)
 ```
+
 1: todos los trigramas coinciden. La escritura en mosaico da un valor intermedio y la paráfrasis bien hecha, casi 0. Por eso estos programas detectan bien la copia, peor el mosaico y casi nada la paráfrasis o la traducción: **no sustituyen al juicio** de quien corrige.
 :::
-
-```{webr}
-#| exercise: u3_copia
-#| check: true
-if (isTRUE(all.equal(as.numeric(.result), 1))) {
-  list(correct = TRUE, message = "Correcto: similitud 1, copia literal.")
-} else {
-  list(correct = FALSE, message = "Compara original con copia.")
-}
-```
 
 ## Laboratorio: así ve un detector de coincidencias {#lab-u3-detector}
 
@@ -235,7 +220,6 @@ Ejemplo: *Herramientas como Zotero facilitan dar formato a la bibliografía y ev
 ::: {.webex-solution boton="Ver orientación"}
 Las coincidencias de pocas palabras (términos técnicos, nombres) no son un problema; las secuencias largas con estructura idéntica sí. La reescritura debe partir de la comprensión, no de sustituir sinónimos.
 :::
-
 
 ## Actividades
 

@@ -1,6 +1,6 @@
 # Unidades 4 y 5. Referencias bibliográficas
 # Competencias digitales para el uso de la información
-# Pablo Sánchez-Núñez (UC3M) · https://doi.org/
+# Pablo Sánchez-Núñez (UC3M) · https://doi.org/10.5281/zenodo.24515144
 # Licencia del código: MIT · Libro: https://pablosancheznunez.com/competencias-informacion/
 #
 # Script con todo el código del capítulo, para ejecutarlo en RStudio o Positron.

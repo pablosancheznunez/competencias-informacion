@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Unidades 4 y 5. Referencias bibliográficas {#sec-u4}
 
 ::: {.callout-note appearance="default"}
@@ -86,8 +82,7 @@ Las universidades usan programas que comparan los trabajos con grandes bases de 
 
 `paste0()` une textos. Con ella se puede ver cómo un gestor compone una referencia a partir de sus datos:
 
-```{webr}
-#| autorun: true
+```{r}
 autores <- "Bates, M. J."
 anio <- 1989
 titulo <- "The design of browsing and berrypicking techniques for the online search interface"
@@ -101,42 +96,32 @@ paste0(autores, " (", anio, "). ", titulo, ". ", revista, ", ", volumen, "(", nu
 
 En el estilo APA, la lista se ordena **alfabéticamente** por el apellido del primer autor. Ordena estas referencias con `sort()` y escribe cuál queda en primer lugar.
 
-```{webr}
-#| exercise: u4_orden
-#| setup: true
+```{r}
+#| include: false
 refs <- c("Pennycook, G., & Rand, D. G. (2021). The psychology of fake news.",
           "Bates, M. J. (1989). The design of browsing and berrypicking techniques.",
           "Metzger, M. J., & Flanagin, A. J. (2013). Credibility and trust of information.",
           "Bawden, D., & Robinson, L. (2009). The dark side of information.")
 ```
 
-```{webr}
-#| exercise: u4_orden
+```{.r .huecos respuestas='["sort"]'}
 ordenadas <- ______(refs)
 ordenadas[1]
 ```
 
-::: {.hint exercise="u4_orden"}
+::: {.callout-tip collapse="true"}
+## Pista
 La función que ordena un vector es `sort()`.
 :::
 
-::: {.solution exercise="u4_orden"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 ordenadas <- sort(refs)
 ordenadas[1]
 ```
+
 @bates1989: «Bat» va antes que «Baw». Los gestores ordenan así, letra a letra.
 :::
-
-```{webr}
-#| exercise: u4_orden
-#| check: true
-if (startsWith(as.character(.result), "Bates")) {
-  list(correct = TRUE, message = "Correcto: Bates va antes que Bawden.")
-} else {
-  list(correct = FALSE, message = "Ordena con sort().")
-}
-```
 
 ## Laboratorio: del DOI a la referencia {#lab-u4-doi}
 
@@ -184,6 +169,49 @@ html`<div role="status"><p><strong>Referencia generada:</strong></p><blockquote 
 ```
 
 Prueba también: `10.1108/eb024320`, `10.1038/s41598-023-41032-5` o el DOI de este libro, `10.5281/zenodo.24515144` (de DataCite, no de Crossref).
+:::
+
+## Laboratorio: la misma obra en tres estilos {#lab-u4-estilos}
+
+Los estilos de cita contienen casi los mismos datos, pero los ordenan y los marcan de forma distinta. Cada color señala el mismo elemento en los tres estilos: fíjate en dónde va el año, cómo se escriben los autores y qué va en cursiva. Cambia el tipo de documento o escribe los datos de una fuente tuya.
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+```{=html}
+<style>
+.lc-ayuda{font-size:.92rem}
+.lc-conceptos{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem}
+.lc-concepto,.cc-campo{display:flex;flex-direction:column;font-size:.85rem;font-weight:600;gap:.2rem}
+.lc-concepto textarea,.cc-campo textarea,.cc-campo input{font-weight:400;font-size:.92rem}
+.lc-fila{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin:.7rem 0;font-size:.9rem}
+.lc-fila label{display:flex;gap:.35rem;align-items:center}
+.lc-pestanas{display:flex;flex-wrap:wrap;gap:.3rem;margin:.6rem 0 .3rem}
+.lc-pestanas [role=tab]{font-size:.85rem;padding:.2rem .6rem;border:1px solid var(--bs-border-color);border-radius:.3rem;background:transparent;color:inherit}
+.lc-pestanas [role=tab][aria-selected=true]{background:var(--bs-primary);border-color:var(--bs-primary);color:#fff}
+.lc-salida{white-space:pre-wrap;font-size:.9rem}
+.lc-notas{font-size:.88rem;margin-top:.5rem}
+.cc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.5rem .8rem}
+.cc-form .cc-campo:first-child{grid-column:1/-1}
+.cc-leyenda{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 .4rem;font-size:.8rem}
+.cc-leyenda span{padding:.05rem .45rem;border-radius:.25rem}
+.cc-estilo{border:1px solid var(--bs-border-color);border-radius:.4rem;padding:.6rem .8rem;margin-bottom:.6rem}
+.cc-nombre{font-weight:700;font-size:.9rem}
+.cc-ref{margin:.3rem 0;line-height:1.9}
+.cc-uso{font-size:.82rem;color:var(--bs-secondary-color);margin-bottom:.3rem}
+.cc-a{background:#dbe7ff}.cc-y{background:#ffe5c2}.cc-t{background:#d9f2de}.cc-c{background:#f3dcf5}.cc-n{background:#e8e6e1}.cc-d{background:#d6f1f5}
+.cc-ref span,.cc-leyenda span{color:#1d1d1b;border-radius:.2rem;padding:0 .15rem}
+</style>
+<div id="comparador-citas"></div>
+<script src="labs-comp.js"></script>
+```
+:::
+
+::: {.callout-important}
+## Este laboratorio no sustituye al gestor de referencias
+Sirve para entender los estilos. Para tus trabajos, usa Zotero o Mendeley (apartado 4): generan las referencias a partir de los metadatos y las actualizan si cambias de estilo. Revisa siempre el resultado: los metadatos de origen también tienen errores, sobre todo en mayúsculas, tildes y nombres de autores.
 :::
 
 ## Casos prácticos resueltos
@@ -244,7 +272,6 @@ Ruiz, M. (2024). *Encuesta de hábitos de lectura universitaria* (Versión 1.2) 
 ::: {.webex-solution boton="Ver orientación"}
 Errores típicos: títulos en mayúsculas, autores corporativos divididos como personas, capítulos importados como libros, falta de DOI o páginas. Anotarlos ayuda a revisar siempre lo que importa un gestor.
 :::
-
 
 ## Actividades
 

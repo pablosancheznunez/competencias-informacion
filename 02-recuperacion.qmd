@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Unidad 2. Recuperación de información {#sec-u2}
 
 ::: {.callout-note appearance="default"}
@@ -99,8 +95,7 @@ Encontrar es la mitad del trabajo: la otra mitad es no perder lo encontrado. Con
 
 Un buscador trata cada término como el **conjunto** de documentos que lo contienen. En R, `intersect()` es Y, `union()` es O y `setdiff()` es NO:
 
-```{webr}
-#| autorun: true
+```{r}
 movil      <- c(1, 2, 3, 5, 8, 13, 21)     # documentos que contienen «móvil»
 smartphone <- c(2, 4, 8, 16, 32)           # los que contienen «smartphone»
 rendimiento <- c(1, 2, 4, 8, 13, 16, 40)  # los que contienen «rendimiento»
@@ -113,75 +108,56 @@ intersect(union(movil, smartphone), rendimiento)   # (móvil OR smartphone) AND 
 
 ¿Cuántos documentos devuelve `(móvil OR smartphone) AND rendimiento`?
 
-```{webr}
-#| exercise: u2_and
-#| setup: true
+```{r}
+#| include: false
 movil      <- c(1, 2, 3, 5, 8, 13, 21)
 smartphone <- c(2, 4, 8, 16, 32)
 rendimiento <- c(1, 2, 4, 8, 13, 16, 40)
 ```
 
-```{webr}
-#| exercise: u2_and
+```{.r .huecos respuestas='["rendimiento"]'}
 r <- intersect(union(movil, smartphone), ______)
 length(r)
 ```
 
-::: {.hint exercise="u2_and"}
+::: {.callout-tip collapse="true"}
+## Pista
 El tercer concepto es `rendimiento`.
 :::
 
-::: {.solution exercise="u2_and"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 r <- intersect(union(movil, smartphone), rendimiento)
 length(r)
 ```
+
 Seis documentos: 1, 2, 8, 13, 4 y 16. Sin el sinónimo *smartphone* solo habrías encontrado cuatro: añadir sinónimos con O aumenta la exhaustividad.
 :::
-
-```{webr}
-#| exercise: u2_and
-#| check: true
-if (identical(as.integer(.result), 6L)) {
-  list(correct = TRUE, message = "Correcto: 6 documentos.")
-} else {
-  list(correct = FALSE, message = "Intersecta con el vector rendimiento.")
-}
-```
 
 ### Ejercicio 2.2 {.unnumbered}
 
 Has revisado los seis resultados y solo cuatro te sirven. Calcula la **precisión** de la búsqueda.
 
-```{webr}
-#| exercise: u2_precision
+```{.r .huecos respuestas='["resultados"]'}
 pertinentes <- 4
 resultados <- 6
 pertinentes / ______
 ```
 
-::: {.hint exercise="u2_precision"}
+::: {.callout-tip collapse="true"}
+## Pista
 La precisión es pertinentes entre resultados.
 :::
 
-::: {.solution exercise="u2_precision"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 pertinentes <- 4
 resultados <- 6
 pertinentes / resultados
 ```
+
 0,67: dos de cada tres resultados sirven.
 :::
-
-```{webr}
-#| exercise: u2_precision
-#| check: true
-if (isTRUE(all.equal(as.numeric(.result), 4 / 6))) {
-  list(correct = TRUE, message = "Correcto: precisión de 0,67.")
-} else {
-  list(correct = FALSE, message = "Divide entre resultados.")
-}
-```
 
 ## Laboratorio: operadores booleanos en vivo {#lab-u2-openalex}
 
@@ -244,6 +220,49 @@ recuentos = {
 **Prueba:** añade un sinónimo a A con OR y mira cómo cambia `A AND B`; después, pon una frase entre comillas y compárala con las mismas palabras sin comillas.
 :::
 
+## Laboratorio: constructor de ecuaciones de búsqueda {#lab-u2-constructor}
+
+El laboratorio anterior mostraba qué hace cada operador. Este te ayuda a **construir** la ecuación completa a partir de tus conceptos y a traducirla a la sintaxis de cada base de datos: cada plataforma escribe los campos, los años y la exclusión a su manera, y un error de sintaxis puede devolver cero resultados sin avisar.
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+```{=html}
+<style>
+.lc-ayuda{font-size:.92rem}
+.lc-conceptos{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.6rem}
+.lc-concepto,.cc-campo{display:flex;flex-direction:column;font-size:.85rem;font-weight:600;gap:.2rem}
+.lc-concepto textarea,.cc-campo textarea,.cc-campo input{font-weight:400;font-size:.92rem}
+.lc-fila{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin:.7rem 0;font-size:.9rem}
+.lc-fila label{display:flex;gap:.35rem;align-items:center}
+.lc-pestanas{display:flex;flex-wrap:wrap;gap:.3rem;margin:.6rem 0 .3rem}
+.lc-pestanas [role=tab]{font-size:.85rem;padding:.2rem .6rem;border:1px solid var(--bs-border-color);border-radius:.3rem;background:transparent;color:inherit}
+.lc-pestanas [role=tab][aria-selected=true]{background:var(--bs-primary);border-color:var(--bs-primary);color:#fff}
+.lc-salida{white-space:pre-wrap;font-size:.9rem}
+.lc-notas{font-size:.88rem;margin-top:.5rem}
+.cc-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.5rem .8rem}
+.cc-form .cc-campo:first-child{grid-column:1/-1}
+.cc-leyenda{display:flex;flex-wrap:wrap;gap:.4rem;margin:.9rem 0 .4rem;font-size:.8rem}
+.cc-leyenda span{padding:.05rem .45rem;border-radius:.25rem}
+.cc-estilo{border:1px solid var(--bs-border-color);border-radius:.4rem;padding:.6rem .8rem;margin-bottom:.6rem}
+.cc-nombre{font-weight:700;font-size:.9rem}
+.cc-ref{margin:.3rem 0;line-height:1.9}
+.cc-uso{font-size:.82rem;color:var(--bs-secondary-color);margin-bottom:.3rem}
+.cc-a{background:#dbe7ff}.cc-y{background:#ffe5c2}.cc-t{background:#d9f2de}.cc-c{background:#f3dcf5}.cc-n{background:#e8e6e1}.cc-d{background:#d6f1f5}
+.cc-ref span,.cc-leyenda span{color:#1d1d1b;border-radius:.2rem;padding:0 .15rem}
+</style>
+<div id="constructor-busqueda"></div>
+<script src="labs-comp.js"></script>
+```
+:::
+
+::: {.callout-tip}
+## Pruébalo de verdad
+Copia la ecuación de Web of Science o de Scopus y pégala en la búsqueda avanzada (desde la red de la universidad o con tu usuario de la biblioteca). Anota el número de resultados, quita un sinónimo y vuelve a buscar: así ves en directo el equilibrio entre **exhaustividad** y **precisión** del apartado 3.
+:::
+
 ## Casos prácticos resueltos
 
 ::: {.callout-note appearance="simple" icon="false"}
@@ -303,7 +322,6 @@ Una posible solución: `(gamif* OR "serious game*" OR "game-based learning") AND
 ::: {.webex-solution boton="Ver orientación"}
 Presenta una tabla con base, fecha, ecuación, número de resultados y pertinentes entre los 20 primeros. El ajuste debe justificarse: si la precisión es baja, restringir campos o añadir conceptos; si se pierden documentos clave conocidos, ampliar sinónimos.
 :::
-
 
 ## Actividades
 

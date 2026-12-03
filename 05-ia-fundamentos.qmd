@@ -1,7 +1,3 @@
----
-engine: markdown
----
-
 # Unidades 6 y 7. Inteligencia artificial generativa: fundamentos y aplicaciones {#sec-u5}
 
 ::: {.callout-note appearance="default"}
@@ -90,6 +86,28 @@ Una **alucinación** es una respuesta que parece correcta pero es falsa o invent
 
 Antes de usar IA en una asignatura, comprueba qué permite el profesorado y declara su uso cuando sea necesario (lo verás en el capítulo siguiente).
 
+::: {#fig-u5-semaforo}
+```{=html}
+<div class="semaforo" role="group" aria-label="Semáforo orientativo del uso de la IA generativa en un trabajo académico">
+<div class="sem sem-verde"><div class="sem-cab"><span class="sem-luz" aria-hidden="true"></span>Adelante</div><p>La IA te ayuda a pensar o a revisar; el trabajo sigue siendo tuyo.</p><ul><li>Generar ideas o preguntas de partida</li><li>Explicarte un concepto que luego compruebas en una fuente</li><li>Revisar la ortografía de tu propio texto</li></ul></div>
+<div class="sem sem-ambar"><div class="sem-cab"><span class="sem-luz" aria-hidden="true"></span>Con cuidado y declarándolo</div><p>La IA transforma contenido: verifica el resultado y declara el uso.</p><ul><li>Resumir lecturas que también lees</li><li>Reformular o traducir párrafos tuyos</li><li>Sugerir la estructura de un trabajo</li></ul></div>
+<div class="sem sem-rojo"><div class="sem-cab"><span class="sem-luz" aria-hidden="true"></span>No</div><p>La IA hace el trabajo por ti o pone en riesgo la integridad académica.</p><ul><li>Redactar el texto que entregas como propio</li><li>Inventar fuentes, citas o datos</li><li>Subir datos personales o trabajos de otras personas</li></ul></div>
+</div>
+<style>
+.semaforo{text-align:left;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.7rem;margin:.5rem 0}
+.sem{border-radius:.5rem;padding:.7rem .9rem;border:2px solid;font-size:.92rem}
+.sem p{margin:.3rem 0}.sem ul{margin:0;padding-left:1.1rem}
+.sem-cab{font-weight:700;display:flex;align-items:center;gap:.5rem}
+.sem-luz{width:1.1rem;height:1.1rem;border-radius:50%;display:inline-block}
+.sem-verde{border-color:#2e8540}.sem-verde .sem-luz{background:#2e8540}
+.sem-ambar{border-color:#c98a00}.sem-ambar .sem-luz{background:#e0a100}
+.sem-rojo{border-color:#c0392b}.sem-rojo .sem-luz{background:#c0392b}
+</style>
+```
+
+Semáforo orientativo del uso de la IA generativa en un trabajo académico. Manda siempre la guía docente de cada asignatura: si permite o prohíbe un uso concreto, eso es lo que vale.
+:::
+
 ## 5. Cómo verificar lo que produce una IA
 
 1. **Referencias**: busca cada una por su DOI (en `doi.org` o [Crossref](https://www.crossref.org/)) o por su título en Google Académico, [OpenAlex](https://openalex.org/) o la base de datos de tu área. Comprueba autores, año y revista.
@@ -101,8 +119,7 @@ Antes de usar IA en una asignatura, comprueba qué permite el profesorado y decl
 
 El operador `%in%` comprueba qué elementos de un vector están en otro. Imagina que una IA te ha dado cinco DOI y tienes una lista con los DOI que existen en una base de datos:
 
-```{webr}
-#| autorun: true
+```{r}
 doi_ia <- c("10.1108/eb024320", "10.1016/j.ipm.2019.102041", "10.1038/s41598-023-41032-5",
             "10.1177/0165551508095781", "10.1093/jis/abc123")
 base_datos <- c("10.1108/eb024320", "10.1038/s41598-023-41032-5", "10.1177/0165551508095781",
@@ -114,40 +131,30 @@ doi_ia %in% base_datos
 
 Calcula la **proporción de referencias inventadas** (las que no están en la base de datos). Recuerda que `!` invierte un valor lógico y que `mean()` de un vector lógico da la proporción de `TRUE`.
 
-```{webr}
-#| exercise: u5_inventadas
-#| setup: true
+```{r}
+#| include: false
 doi_ia <- c("10.1108/eb024320", "10.1016/j.ipm.2019.102041", "10.1038/s41598-023-41032-5",
             "10.1177/0165551508095781", "10.1093/jis/abc123")
 base_datos <- c("10.1108/eb024320", "10.1038/s41598-023-41032-5", "10.1177/0165551508095781",
                 "10.1016/j.pragma.2013.07.012", "10.1145/1121949.1121979")
 ```
 
-```{webr}
-#| exercise: u5_inventadas
+```{.r .huecos respuestas='["base_datos"]'}
 mean(!(doi_ia %in% ______))
 ```
 
-::: {.hint exercise="u5_inventadas"}
+::: {.callout-tip collapse="true"}
+## Pista
 Compara con el vector `base_datos`.
 :::
 
-::: {.solution exercise="u5_inventadas"}
-```r
+::: {.webex-solution boton="Ver solución"}
+```{r}
 mean(!(doi_ia %in% base_datos))
 ```
+
 0,4: dos de las cinco referencias no aparecen. En la práctica, que un DOI no esté en una lista no prueba que no exista: hay que buscarlo en `doi.org`. Pero un DOI con un formato extraño o que no resuelve es una señal clara de referencia inventada.
 :::
-
-```{webr}
-#| exercise: u5_inventadas
-#| check: true
-if (isTRUE(all.equal(as.numeric(.result), 0.4))) {
-  list(correct = TRUE, message = "Correcto: el 40 % no está en la base de datos.")
-} else {
-  list(correct = FALSE, message = "Usa base_datos dentro de %in%.")
-}
-```
 
 ## Laboratorio: un modelo de lenguaje en miniatura {#lab-u5-modelo}
 
@@ -361,8 +368,20 @@ Ejemplo: «Mi TFG trata sobre [tema]. Propón una estructura de cinco apartados 
 Presenta una tabla con cada referencia, su estado (correcta, con errores, inventada) y la evidencia (DOI, búsqueda). Indica la fecha y el modelo usado: los resultados cambian con las versiones.
 :::
 
-
 ## Actividades
+
+::: {.clasificar #ia-u5-corregir titulo="Corrige la respuesta de la IA" categorias="Correcto|Erróneo|Hay que verificarlo"}
+Has pedido a un chatbot que te explique cómo citar y buscar fuentes. Estas son algunas frases de su respuesta. Clasifícalas antes de fiarte de ellas.
+
+- «El DOI es un identificador persistente: no cambia aunque la revista se mude a otra web.» → Correcto
+- «Todos los documentos con DOI han pasado una revisión por pares.» → Erróneo // También tienen DOI los preprints, los conjuntos de datos y los documentos de repositorios como Zenodo.
+- «Google Académico solo indexa revistas revisadas por pares.» → Erróneo // Recoge también tesis, preprints, informes, libros y páginas académicas.
+- «Scopus es una base de datos de Clarivate.» → Erróneo // Scopus es de Elsevier; Web of Science es de Clarivate.
+- «Zotero es un gestor de referencias libre y gratuito.» → Correcto
+- «Según García et al. (2021), el 87 % del alumnado usa la IA a diario.» → Hay que verificarlo // Una cita con cifra y sin más datos es la forma típica de una referencia inventada: búscala antes de usarla.
+- «Si un DOI no se resuelve en doi.org, la referencia puede ser inventada o tener una errata.» → Correcto
+- «La norma UNE-ISO 690 establece cómo redactar referencias bibliográficas.» → Correcto
+:::
 
 ::: {.clasificar #ia-u5-riesgo titulo="¿Cuánto riesgo tiene este uso?" categorias="Bajo|Medio|Alto|Inaceptable"}
 - Pedir que revise la ortografía de un texto que has escrito tú → Bajo
