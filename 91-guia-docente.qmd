@@ -19,6 +19,8 @@ Los seis capítulos siguen, en el mismo orden, los cuatro bloques y las nueve un
 | IA generativa: fundamentos y aplicaciones | 6 y 7 | Inteligencia artificial generativa |
 | IA generativa: ética, autoría y regulación | 8 y 9 | Inteligencia artificial generativa |
 
+Las dos **ampliaciones para el TFG** (revisión sistemática de la literatura y gestión de datos de investigación) no forman parte del programa oficial. Sirven como material de apoyo para el Trabajo Fin de Grado, para seminarios de la biblioteca o como trabajo voluntario, y siguen la misma estructura que los capítulos, con su reto y su autoevaluación.
+
 | Actividad de evaluación (ficha) | Peso | Apoyo en el libro |
 |---|---|---|
 | Trabajos prácticos y presentaciones | 70 % | **Retos evaluables** (uno por capítulo) |
@@ -35,7 +37,7 @@ Las soluciones de referencia y los criterios de corrección de los retos no est�
 
 Las preguntas de autoevaluación de cada capítulo están exportadas a **Moodle XML** en la carpeta `moodle/` del repositorio: un fichero por capítulo y uno con todo el banco. Se importan desde *Banco de preguntas → Importar → Formato Moodle XML*. Cada pregunta conserva su explicación como retroalimentación general, y el banco sirve para preparar la prueba final y la prueba de recuperación.
 
-**Descarga el banco de preguntas:** [todo el libro (Moodle XML)](moodle/autoevaluacion_todo.xml) · por capítulo: [00](moodle/autoevaluacion_00_r_en_el_libro.xml) · [01](moodle/autoevaluacion_01_fuentes.xml) · [02](moodle/autoevaluacion_02_recuperacion.xml) · [03](moodle/autoevaluacion_03_etica_plagio.xml) · [04](moodle/autoevaluacion_04_referencias.xml) · [05](moodle/autoevaluacion_05_ia_fundamentos.xml) · [06](moodle/autoevaluacion_06_ia_etica.xml)
+**Descarga el banco de preguntas:** [todo el libro (Moodle XML)](moodle/autoevaluacion_todo.xml) · por capítulo: [00](moodle/autoevaluacion_00_r_en_el_libro.xml) · [01](moodle/autoevaluacion_01_fuentes.xml) · [02](moodle/autoevaluacion_02_recuperacion.xml) · [03](moodle/autoevaluacion_03_etica_plagio.xml) · [04](moodle/autoevaluacion_04_referencias.xml) · [05](moodle/autoevaluacion_05_ia_fundamentos.xml) · [06](moodle/autoevaluacion_06_ia_etica.xml) · [07](moodle/autoevaluacion_07_revision.xml) · [08](moodle/autoevaluacion_08_datos_fair.xml)
 
 ## Actividades interactivas y laboratorios
 

@@ -53,6 +53,10 @@ book:
         - 04-referencias.qmd
         - 05-ia-fundamentos.qmd
         - 06-ia-etica.qmd
+    - part: "Ampliación para el TFG"
+      chapters:
+        - 07-revision.qmd
+        - 08-datos-fair.qmd
   appendices:
     - 90-citas.qmd
     - 93-listas.qmd

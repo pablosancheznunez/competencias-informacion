@@ -31,7 +31,7 @@ try:
         opts=sels.nth(0).locator("option[value=x]")
         sels.nth(0).select_option(index=1 if sels.nth(0).locator("option").nth(1).get_attribute("value")=="x" else 2)
         wrong=sels.nth(0).get_attribute("class")
-      sol=pg.locator(".webex-solution").first; sol.locator("button").click()
+      sol=pg.locator(".webex-solution").last; sol.locator(":scope > button").click()
       abierta="open" in (sol.get_attribute("class") or "")
       import re as _re
       ok=_re.match(r"(\d+) de (\d+)", total)

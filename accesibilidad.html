@@ -26,6 +26,16 @@
       a.setAttribute('aria-label', 'Descargar el libro en PDF o EPUB');
       a.setAttribute('title', 'Descargar el libro en PDF o EPUB');
     });
+    // cabeceras de los avisos plegables (Pista): Quarto les pone aria-expanded en un div
+    raiz.querySelectorAll('.callout-header[data-bs-toggle="collapse"]:not([role])').forEach(function (el) {
+      el.setAttribute('role', 'button'); el.removeAttribute('aria-label');
+      el.setAttribute('tabindex', '0');
+      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+    });
+    // bloques de texto preformateado (árboles de carpetas) que se desplazan
+    raiz.querySelectorAll('main pre:not([tabindex])').forEach(function (el) {
+      if (el.scrollWidth > el.clientWidth) { el.setAttribute('tabindex', '0'); el.setAttribute('aria-label', 'Bloque de texto preformateado'); }
+    });
     raiz.querySelectorAll('.quarto-title-author-orcid').forEach(function (a) {
       a.setAttribute('aria-label', 'Perfil ORCID de Pablo Sánchez-Núñez');
       var img = a.querySelector('img');

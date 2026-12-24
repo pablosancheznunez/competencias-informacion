@@ -153,3 +153,33 @@ Cualquier información sobre una persona física identificada o identificable. �
 
 ### Autodeterminación informativa {#gl-autodeterminacion}
 Derecho de cada persona a decidir sobre el uso de sus datos personales. → [Unidades 8 y 9](06-ia-etica.qmd)
+
+### Revisión sistemática {#gl-revsis}
+Revisión de la literatura que sigue un protocolo explícito y repetible de búsqueda, selección y síntesis. → [Ampliación A](07-revision.qmd)
+
+### Pregunta PICO {#gl-pico}
+Esquema para formular preguntas de revisión: Población, Intervención, Comparación y Resultado (Outcome). → [Ampliación A](07-revision.qmd)
+
+### Criterios de inclusión {#gl-criterios}
+Condiciones, fijadas en el protocolo, que debe cumplir un estudio para entrar en la revisión. → [Ampliación A](07-revision.qmd)
+
+### Cribado {#gl-cribado}
+Selección de los registros recuperados, primero por título y resumen y después a texto completo. → [Ampliación A](07-revision.qmd)
+
+### Diagrama PRISMA {#gl-prisma}
+Diagrama de flujo que muestra cuántos registros se identificaron, cribaron, excluyeron e incluyeron en una revisión. → [Ampliación A](07-revision.qmd)
+
+### Principios FAIR {#gl-fair}
+Principios para que los datos sean encontrables, accesibles, interoperables y reutilizables (Findable, Accessible, Interoperable, Reusable). → [Ampliación B](08-datos-fair.qmd)
+
+### Plan de gestión de datos {#gl-pgd}
+Documento que describe qué datos se generarán, cómo se guardarán, documentarán, protegerán y compartirán. → [Ampliación B](08-datos-fair.qmd)
+
+### Diccionario de datos {#gl-diccionario}
+Tabla que describe cada variable de un conjunto de datos: nombre, significado, tipo, unidades, valores y codificación de los perdidos. → [Ampliación B](08-datos-fair.qmd)
+
+### Repositorio de datos {#gl-repodatos}
+Servicio que conserva los datos a largo plazo, les asigna un identificador persistente y expone sus metadatos (Zenodo, e-cienciaDatos). → [Ampliación B](08-datos-fair.qmd)
+
+### Seudonimización {#gl-seudonimizacion}
+Sustitución de los datos que identifican a una persona por códigos, guardando aparte la correspondencia. → [Ampliación B](08-datos-fair.qmd)

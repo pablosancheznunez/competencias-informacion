@@ -1,0 +1,353 @@
+# Ampliación A. La revisión sistemática de la literatura para el TFG {#sec-u7}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Elegir el tipo de revisión adecuado para un TFG o TFM y formular una pregunta de revisión con un esquema (PICO, SPIDER, PCC).
+- Diseñar, documentar y reproducir una búsqueda en varias bases de datos, y eliminar los duplicados.
+- Cribar los documentos con criterios explícitos e informar del proceso con el diagrama de flujo PRISMA 2020.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario de la unidad
+[Revisión sistemática](92-glosario.qmd#gl-revsis) · [Pregunta PICO](92-glosario.qmd#gl-pico) · [Criterios de inclusión](92-glosario.qmd#gl-criterios) · [Cribado](92-glosario.qmd#gl-cribado) · [Diagrama PRISMA](92-glosario.qmd#gl-prisma)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+[Registros de ejemplo (.csv)](datos/busqueda.csv){.btn .btn-outline-primary .btn-sm download="busqueda.csv"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Codina, L. (2020). [Cómo hacer revisiones bibliográficas tradicionales o sistemáticas utilizando bases de datos académicas](https://doi.org/10.14201/orl.22977). *Revista ORL*, 11(2), 139-153.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @grant2009 — Catorce tipos de revisión (narrativa, sistemática, de alcance, rápida…) y qué exige cada uno.
+- @page2021 — La declaración PRISMA 2020: qué debe contar una revisión sistemática y cómo dibujar el diagrama de flujo.
+
+## 1. Qué revisión necesitas
+
+El marco teórico de casi cualquier TFG empieza con una revisión de la literatura. La diferencia entre una revisión **narrativa** y una **sistemática** no es la extensión, sino el **método**: en la sistemática, la búsqueda, la selección y la síntesis siguen un protocolo explícito que otra persona podría repetir. @codina2020 propone, para trabajos académicos, la revisión **sistematizada**: aplicar los pasos de la sistemática con la escala de un TFG.
+
+| Tipo | Pregunta | Búsqueda | Útil en un TFG cuando… |
+|---|---|---|---|
+| **Narrativa** | Amplia | No documentada | Necesitas contexto general (introducción) |
+| **Sistematizada** | Concreta | Documentada en 2-4 bases de datos | Tu TFG es (o incluye) una revisión |
+| **De alcance** (*scoping*) | Qué se ha estudiado y cómo | Exhaustiva | Quieres mapear un campo nuevo |
+| **Sistemática** | Muy concreta | Exhaustiva, por pares, con protocolo registrado | Normalmente excede un TFG individual |
+
+: Tipos de revisión según @grant2009, adaptados a un TFG {#tbl-u7-tipos}
+
+### Formular la pregunta
+
+Una buena pregunta de revisión se descompone en **conceptos**, que después serán los bloques de la búsqueda (Unidad 2). Los esquemas más usados:
+
+| Esquema | Elementos | Ejemplo |
+|---|---|---|
+| **PICO** (estudios de intervención) | Población, Intervención, Comparación, Resultado (*Outcome*) | En estudiantes universitarios (P), ¿el uso del móvil en clase (I), frente a no usarlo (C), se asocia con el rendimiento (O)? |
+| **SPIDER** (estudios cualitativos) | *Sample*, *Phenomenon of Interest*, *Design*, *Evaluation*, *Research type* | ¿Cómo viven (E) los estudiantes de grado (S) el uso de la IA generativa (PI) según entrevistas (D) cualitativas (R)? |
+| **PCC** (revisiones de alcance) | Población, Concepto, Contexto | Alfabetización informacional (C) en estudiantes de grado (P) en universidades españolas (Ctx) |
+
+: Esquemas para formular la pregunta de revisión {#tbl-u7-esquemas}
+
+## 2. Del protocolo a la búsqueda
+
+Antes de buscar, escribe un **protocolo** breve (una página basta en un TFG): pregunta, criterios de inclusión y exclusión, bases de datos, ecuación de búsqueda y cómo harás el cribado. Escribirlo antes te protege de cambiar los criterios a la vista de los resultados.
+
+```{dot}
+//| label: fig-u7-proceso
+//| fig-cap: "Fases de una revisión sistematizada para un TFG."
+//| fig-alt: "Seis fases en línea: pregunta y protocolo, búsqueda documentada, eliminación de duplicados, cribado por título y resumen, lectura a texto completo, y extracción y síntesis. Debajo, una nota: todo queda registrado para el diagrama PRISMA."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=11];
+  edge [color="#45433f"];
+  a [label="Pregunta\ny protocolo"]; b [label="Búsqueda\ndocumentada"]; c [label="Quitar\nduplicados"]; d [label="Cribado por\ntítulo y resumen"]; e [label="Texto\ncompleto"]; f [label="Extracción\ny síntesis", fillcolor="#eaf6ef"];
+  a -> b -> c -> d -> e -> f;
+}
+```
+
+**Documentar la búsqueda** significa poder repetirla: para cada base de datos, anota la **fecha**, la **ecuación exacta**, los **campos** (título, resumen, palabras clave), los **filtros** (años, idiomas, tipo de documento) y el **número de resultados**. Exporta los registros en un formato estándar (RIS, BibTeX o CSV) y guárdalos sin tocar.
+
+::: {.callout-tip}
+## Combina bases internacionales y españolas
+Scopus y Web of Science cubren mal las revistas españolas y latinoamericanas de ciencias sociales y humanidades. Añadir **Dialnet** (o Redalyc, SciELO) recupera trabajos que no aparecen en las otras: en los datos de esta unidad, 12 de los 15 registros de Dialnet solo estaban allí.
+:::
+
+## 3. Eliminar duplicados
+
+Al combinar bases de datos, el mismo artículo aparece varias veces, y no siempre escrito igual: el DOI puede venir como URL o en mayúsculas. `datos/busqueda.csv` contiene 70 registros **simulados** de una búsqueda en tres bases:
+
+```{r}
+b <- read.csv("datos/busqueda.csv")
+table(b$base)
+head(b$doi, 4)
+```
+
+Normalizamos el DOI (minúsculas, sin el prefijo de URL) y contamos los duplicados:
+
+```{r}
+b$doi_n <- sub("^https?://doi.org/", "", tolower(b$doi))
+sum(duplicated(b$doi_n))       # registros repetidos
+u <- b[!duplicated(b$doi_n), ] # un registro por documento
+nrow(u)
+```
+
+¿Cuántos documentos aporta **solo** cada base de datos?
+
+```{r}
+veces <- table(b$doi_n)
+table(b$base[b$doi_n %in% names(veces)[veces == 1]])
+```
+
+### Ejercicio A.1 {.unnumbered}
+
+Sin normalizar los DOI, ¿cuántos duplicados detectarías? Compáralo con los 20 reales.
+
+```{.r .huecos respuestas='["doi"]'}
+sum(duplicated(b$______))
+```
+
+::: {.callout-tip collapse="true"}
+## Pista
+Usa la columna original, `doi`, sin normalizar.
+:::
+
+::: {.webex-solution boton="Ver solución"}
+```{r}
+sum(duplicated(b$doi))
+```
+
+Solo `r sum(duplicated(b$doi))`: sin normalizar se escapan `r 20 - sum(duplicated(b$doi))` duplicados, que inflarían el número de documentos cribados. Los gestores de referencias (Zotero) y las herramientas de cribado (Rayyan) detectan duplicados, pero conviene revisar su resultado.
+:::
+
+## 4. Cribar con criterios explícitos
+
+El **cribado** se hace en dos fases: primero por **título y resumen** (descartar lo que claramente no encaja) y después a **texto completo**. Los criterios se definen en el protocolo:
+
+| Criterio | Inclusión | Exclusión |
+|---|---|---|
+| Población | Estudiantes universitarios | Educación secundaria, profesorado |
+| Diseño | Estudios empíricos (cuantitativos o cualitativos) | Opiniones, editoriales |
+| Resultado | Datos sobre rendimiento académico | Sin datos de resultados |
+| Idioma y años | Español o inglés, 2015-2025 | Otros |
+
+: Ejemplo de criterios de inclusión y exclusión {#tbl-u7-criterios}
+
+En la fase de texto completo, **anota el motivo** de cada exclusión: PRISMA pide informarlo.
+
+```{r}
+table(u$cribado)
+table(u$texto_completo[u$cribado == "incluido"])
+table(u$motivo_exclusion[u$texto_completo == "excluido"])
+```
+
+::: {.callout-important}
+## Cribar sin segunda persona
+En una revisión sistemática completa, dos personas criban de forma independiente y se calcula su acuerdo. En un TFG individual no es posible: compénsalo **cribando dos veces** una muestra con unos días de diferencia, comprobando la coherencia de tus decisiones y declarándolo como limitación.
+:::
+
+### Ejercicio A.2 {.unnumbered}
+
+¿Qué porcentaje de los documentos cribados se excluyó en la fase de título y resumen?
+
+```{.r .huecos respuestas='["excluido"]'}
+round(100 * mean(u$cribado == "______"))
+```
+
+::: {.callout-tip collapse="true"}
+## Pista
+Compara con el valor `"excluido"`.
+:::
+
+::: {.webex-solution boton="Ver solución"}
+```{r}
+round(100 * mean(u$cribado == "excluido"))
+```
+
+El `r round(100 * mean(u$cribado == "excluido"))` %. Es habitual que la mayoría de los registros se descarte en esta fase: una búsqueda exhaustiva recupera mucho ruido.
+:::
+
+## 5. El diagrama de flujo PRISMA 2020
+
+El diagrama PRISMA [@page2021] resume cuántos registros entraron y salieron en cada fase. Con los datos de la unidad:
+
+```{dot}
+//| label: fig-u7-prisma
+//| fig-cap: "Diagrama de flujo PRISMA 2020 de la búsqueda de ejemplo."
+//| fig-alt: "Diagrama PRISMA. Identificación: 70 registros (Scopus 30, Web of Science 25, Dialnet 15); 20 duplicados eliminados. Cribado: 50 registros cribados, 32 excluidos. 18 documentos buscados a texto completo, 2 no recuperados. 16 evaluados, 7 excluidos (población 3, diseño 2, sin datos de resultados 2). Incluidos: 9 estudios."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=TB; nodesep=0.5;
+  node [shape=box, style="filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=10, width=3];
+  edge [color="#45433f"];
+  i [label="Registros identificados: 70\nScopus 30 · Web of Science 25 · Dialnet 15"];
+  d [label="Duplicados eliminados: 20", fillcolor="#fdecea"];
+  c [label="Registros cribados: 50"]; ce [label="Excluidos por título y resumen: 32", fillcolor="#fdecea"];
+  s [label="Buscados a texto completo: 18"]; sn [label="No recuperados: 2", fillcolor="#fdecea"];
+  e [label="Evaluados a texto completo: 16"]; ee [label="Excluidos: 7\npoblación 3 · diseño 2 · sin datos 2", fillcolor="#fdecea"];
+  f [label="Estudios incluidos: 9", fillcolor="#eaf6ef"];
+  i -> c; i -> d; c -> s; c -> ce; s -> e; s -> sn; e -> f; e -> ee;
+  {rank=same; i; d} {rank=same; c; ce} {rank=same; s; sn} {rank=same; e; ee}
+}
+```
+
+## Laboratorio: calculadora del flujo PRISMA {#lab-u7-prisma}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · cálculo en tu navegador
+:::
+
+Introduce los números de tu búsqueda. La calculadora completa el flujo y avisa si algo no cuadra.
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof ident = rango("Registros identificados (todas las bases)", [0, 1000], {value: 70})
+viewof dupl = rango("Duplicados eliminados", [0, 500], {value: 20})
+viewof excl1 = rango("Excluidos por título y resumen", [0, 800], {value: 32})
+viewof norec = rango("No recuperados a texto completo", [0, 50], {value: 2})
+viewof excl2 = rango("Excluidos a texto completo", [0, 200], {value: 7})
+```
+
+```{ojs}
+//| echo: false
+{
+  const cribados = ident - dupl, buscados = cribados - excl1, evaluados = buscados - norec, incluidos = evaluados - excl2;
+  const fallo = [cribados, buscados, evaluados, incluidos].some(x => x < 0);
+  const caja = (t, n, c = "") => `<div style="border:1px solid currentColor;border-radius:6px;padding:.35rem .6rem;margin:.25rem 0;${c}">${t}: <strong>${n}</strong></div>`;
+  const d = html`<div role="status"></div>`;
+  d.innerHTML = fallo
+    ? `<p class="lab-mal">Los números no cuadran: en alguna fase excluyes más registros de los que quedan.</p>`
+    : caja("Registros identificados", ident) + caja("Registros cribados", cribados) + caja("Buscados a texto completo", buscados) +
+      caja("Evaluados a texto completo", evaluados) + caja("Estudios incluidos", incluidos, "border-width:3px") +
+      `<p class="${incluidos >= 5 ? "lab-bien" : "lab-medio"}">${incluidos >= 5 ? "Un número manejable para sintetizar en un TFG." : "Con tan pocos estudios, revisa si los criterios o la búsqueda son demasiado restrictivos."}</p>`;
+  return d;
+}
+```
+:::
+
+## 6. Extraer y sintetizar
+
+Con los estudios incluidos, construye una **tabla de extracción** (una hoja de cálculo basta): referencia, país, población y tamaño, diseño, variables o fenómeno estudiado, principales resultados y limitaciones. La síntesis en un TFG suele ser **narrativa y temática**: agrupa los estudios por lo que encuentran, compáralos y señala acuerdos, contradicciones y huecos. No te limites a resumir los estudios uno detrás de otro.
+
+## Casos prácticos resueltos
+
+::: {.callout-note appearance="simple" icon="false"}
+## Caso 1 · Un TFG de revisión sobre IA generativa en la evaluación
+Pregunta (PCC): ¿qué se ha estudiado sobre el uso de la IA generativa (C) por estudiantes universitarios (P) en tareas evaluables (Ctx)?
+
+1. **Protocolo**: estudios empíricos 2022-2025, en español o inglés; Scopus, Web of Science y Dialnet.
+2. **Ecuación** (Scopus): `TITLE-ABS-KEY(("generative AI" OR ChatGPT OR "large language model*") AND (universit* OR "higher education") AND (assessment OR evaluation OR exam*))`, adaptada a la sintaxis de cada base.
+3. **Registro**: fecha, ecuación, filtros y resultados de cada base en una tabla del anexo.
+4. **Cribado** en Rayyan (gratuito) con los criterios del protocolo, anotando motivos a texto completo.
+5. **Informe**: diagrama PRISMA, tabla de extracción y síntesis temática; el cribado individual se declara como limitación en la metodología.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Caso 2 · Demasiados resultados
+La búsqueda devuelve 3 400 registros. En lugar de cribarlos todos con prisa: revisa los 50 primeros para entender el ruido; restringe los campos a título, resumen y palabras clave; añade un concepto (por ejemplo, la población); y usa términos del tesauro de la base. Documenta cada versión de la ecuación: el cambio también forma parte del método.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Formula tu pregunta de TFG con PICO, SPIDER o PCC y separa sus conceptos.
+
+::: {.webex-solution boton="Ver solución"}
+Cada concepto será un bloque de sinónimos unidos con OR, y los bloques se combinan con AND (Unidad 2). Si un elemento del esquema no se puede expresar con palabras de búsqueda (por ejemplo, la comparación), se aplica después, como criterio de inclusión.
+:::
+
+**Intermedio.** Con `busqueda.csv`, calcula cuántos documentos únicos aporta cada base y discute si podrías prescindir de alguna.
+
+::: {.webex-solution boton="Ver solución"}
+Dialnet aporta 12 documentos que no están en las otras, Scopus 10 y Web of Science 8. Prescindir de cualquiera perdería estudios. En revisiones sobre temas de ámbito español, las bases nacionales son imprescindibles.
+:::
+
+**Avanzado.** Escribe el protocolo completo de tu revisión (pregunta, criterios, bases, ecuaciones y plan de cribado) y regístralo con fecha en OSF o en el repositorio de la universidad.
+
+::: {.webex-solution boton="Ver orientación"}
+Registrar el protocolo antes de buscar demuestra que los criterios no se ajustaron a los resultados. OSF permite registros públicos o con embargo. Cita el registro en la metodología del TFG.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-u7-esquema titulo="¿Qué esquema usarías para la pregunta?" categorias="PICO|SPIDER|PCC"}
+- ¿Mejora un taller de búsqueda la calidad de las referencias de los TFG frente a no hacerlo? → PICO
+- ¿Cómo describen los doctorandos su experiencia con la revisión por pares, según estudios con entrevistas? → SPIDER
+- ¿Qué se ha publicado sobre datos abiertos en las bibliotecas universitarias españolas? → PCC
+- ¿Reduce el uso de un detector de plagio las copias frente a no usarlo? → PICO
+:::
+
+::: {.ordenar #ia-u7-fases titulo="Ordena las fases de la revisión"}
+1. Formular la pregunta y escribir el protocolo
+2. Buscar en las bases de datos y documentar la búsqueda
+3. Eliminar duplicados
+4. Cribar por título y resumen
+5. Evaluar a texto completo
+6. Extraer los datos y sintetizar
+:::
+
+## Errores frecuentes
+- **Buscar en una sola base de datos** y presentar el resultado como «la literatura».
+- **No anotar la fecha ni la ecuación exacta**: la búsqueda deja de ser repetible.
+- **Cambiar los criterios** después de ver los resultados sin declararlo.
+- **Resumir estudio por estudio** en lugar de sintetizar por temas.
+- **Olvidar los motivos de exclusión** a texto completo.
+
+## Práctica
+
+Haz la búsqueda de tu TFG en dos bases de datos, exporta los registros a Zotero, elimina los duplicados y anota los números de cada fase en la calculadora PRISMA de esta unidad.
+
+## Reto evaluable {#reto-u7}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto de la ampliación A · Una revisión sistematizada en miniatura
+1. Formula una pregunta con un esquema y escribe un protocolo de una página.
+2. Busca en al menos dos bases de datos (una de ellas española o latinoamericana) y documenta cada búsqueda.
+3. Elimina los duplicados, criba hasta texto completo y anota los motivos de exclusión.
+4. Presenta el diagrama PRISMA, una tabla de extracción con 5-10 estudios y una síntesis temática de una página.
+
+**Entrega:** un informe hecho con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. Lo que distingue una revisión sistemática de una narrativa es {{< mcq "su extensión" "*un método explícito y repetible" "el número de referencias" >}}
+2. En PICO, la «O» corresponde al {{< mcq "objetivo" "*resultado (outcome)" "origen" >}}
+3. Para preguntas sobre estudios cualitativos se usa el esquema {{< fitb "SPIDER" ignorecase=true >}}
+4. Documentar la búsqueda incluye anotar la fecha y la ecuación exacta. {{< torf true >}}
+5. Los duplicados se eliminan antes del cribado. {{< torf true >}}
+6. En la fase de texto completo hay que anotar el motivo de cada exclusión. {{< torf true >}}
+7. La guía que define el diagrama de flujo de las revisiones sistemáticas es {{< fitb "PRISMA" ignorecase=true >}}
+8. ¿Por qué conviene buscar también en Dialnet en un TFG sobre un tema español?
+
+{{< longmcq "Porque Scopus no permite búsquedas en español" "*Porque recupera trabajos de revistas españolas que no están en las bases internacionales" "Porque es obligatorio en la UC3M" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Otra persona podría repetirla.
+- *Outcome*.
+- *Sample, Phenomenon of Interest, Design, Evaluation, Research type*.
+- Sin ellas no se puede repetir.
+- Si no, cribarías varias veces el mismo documento.
+- PRISMA pide informarlo.
+- *Preferred Reporting Items for Systematic reviews and Meta-Analyses*.
+- La cobertura de las bases es desigual.
+:::
+
+## Recursos complementarios
+
+| Recurso | Para qué sirve |
+|---|---|
+| [PRISMA 2020](https://www.prisma-statement.org/) | Lista de verificación y plantillas del diagrama de flujo |
+| [Rayyan](https://www.rayyan.ai/) | Cribado de registros, gratuito para estudiantes |
+| [Zotero](https://www.zotero.org/) | Gestor de referencias con detección de duplicados (Unidad 4) |
+| [OSF Registries](https://osf.io/registries) | Registro público del protocolo |
+| [Biblioteca UC3M](https://www.uc3m.es/biblioteca) | Acceso a Scopus, Web of Science y apoyo a TFG |

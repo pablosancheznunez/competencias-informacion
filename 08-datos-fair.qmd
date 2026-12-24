@@ -1,0 +1,346 @@
+# Ampliación B. Gestión de datos de investigación: FAIR, licencias y repositorios {#sec-u8}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Aplicar los principios FAIR a los datos de un TFG o de un proyecto: encontrables, accesibles, interoperables y reutilizables.
+- Organizar, nombrar y documentar los datos con un README y un diccionario de datos.
+- Elegir licencia y repositorio para publicar los datos y citarlos con su DOI, respetando la protección de datos personales.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario de la unidad
+[Principios FAIR](92-glosario.qmd#gl-fair) · [Plan de gestión de datos](92-glosario.qmd#gl-pgd) · [Diccionario de datos](92-glosario.qmd#gl-diccionario) · [Repositorio de datos](92-glosario.qmd#gl-repodatos) · [Seudonimización](92-glosario.qmd#gl-seudonimizacion)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+[Encuesta de ejemplo (.csv)](datos/encuesta.csv){.btn .btn-outline-primary .btn-sm download="encuesta.csv"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Wilkinson, M. D. *et al.* (2016). [The FAIR Guiding Principles for scientific data management and stewardship](https://doi.org/10.1038/sdata.2016.18). *Scientific Data*, 3, 160018.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @briney2020 — Prácticas básicas de gestión de datos, ordenadas de las más sencillas a las más avanzadas.
+
+## 1. Por qué gestionar los datos
+
+Los datos de un TFG, de una tesis o de un proyecto son un resultado de investigación en sí mismos. Gestionarlos bien sirve primero **a ti**: encontrar el archivo correcto, entender meses después qué significa cada columna, no perder el trabajo. Y sirve **a los demás**: comprobar tus resultados, reutilizar los datos y citarte. Cada vez más financiadores (Horizonte Europa, la Agencia Estatal de Investigación) piden un **plan de gestión de datos** y que los datos se publiquen «tan abiertos como sea posible y tan cerrados como sea necesario».
+
+## 2. Los principios FAIR
+
+@wilkinson2016 formularon cuatro principios para que los datos sean útiles para personas y máquinas:
+
+| Principio | Significa | En la práctica |
+|---|---|---|
+| **F** · *Findable* (encontrable) | Los datos tienen un identificador persistente y metadatos ricos | Depósito en un repositorio que asigna DOI; título, descripción y palabras clave |
+| **A** · *Accessible* (accesible) | Se pueden obtener por un protocolo estándar; los metadatos siguen disponibles aunque los datos no lo estén | Descarga directa o acceso bajo condiciones explicadas |
+| **I** · *Interoperable* | Formatos y vocabularios compartidos | CSV en lugar de .xlsx con colores; fechas ISO 8601 (2025-03-14); códigos estándar |
+| **R** · *Reusable* (reutilizable) | Licencia clara, procedencia y documentación | Licencia CC BY o CC0, README, diccionario de datos |
+
+: Los principios FAIR {#tbl-u8-fair}
+
+::: {.callout-warning}
+## FAIR no es lo mismo que abierto
+Unos datos pueden ser FAIR sin ser abiertos: los de salud con acceso restringido pueden tener DOI, metadatos públicos y un procedimiento claro para pedirlos. Y unos datos abiertos pueden no ser FAIR: un PDF con tablas escaneadas en una web personal es abierto, pero difícil de encontrar, de leer por máquinas y de reutilizar.
+:::
+
+## 3. Organizar y nombrar
+
+Una estructura de carpetas sencilla y nombres de archivo coherentes evitan la mitad de los problemas [@briney2020]:
+
+```
+tfg-movil-rendimiento/
+├── README.md
+├── datos/
+│   ├── brutos/2025-03-14_encuesta_v1.csv      # tal como se exportaron; no se editan
+│   └── procesados/2025-03-20_encuesta_limpia.csv
+├── documentacion/diccionario_datos.csv
+└── analisis/01_limpieza.R
+```
+
+Reglas para los nombres: sin espacios, tildes ni eñes; fecha en formato **AAAA-MM-DD** al principio (así se ordenan solos); y versión explícita en lugar de «final_final2».
+
+```{r}
+nombres <- c("2025-03-14_encuesta_v1.csv", "encuesta final DEFINITIVA.xlsx",
+             "2025-03-20_encuesta_limpia.csv", "datos_año2.csv")
+patron <- "^\\d{4}-\\d{2}-\\d{2}_[a-z0-9_]+(_v\\d+)?\\.[a-z]+$"
+data.frame(nombre = nombres, cumple = grepl(patron, nombres))
+```
+
+### Ejercicio B.1 {.unnumbered}
+
+¿Cuántos de estos nombres cumplen la convención?
+
+```{r}
+#| include: false
+nombres <- c("2025-03-14_encuesta_v1.csv", "encuesta final DEFINITIVA.xlsx",
+             "2025-03-20_encuesta_limpia.csv", "datos_año2.csv")
+patron <- "^\\d{4}-\\d{2}-\\d{2}_[a-z0-9_]+(_v\\d+)?\\.[a-z]+$"
+```
+
+```{.r .huecos respuestas='["grepl"]'}
+sum(______(patron, nombres))
+```
+
+::: {.callout-tip collapse="true"}
+## Pista
+La función que devuelve TRUE o FALSE para cada nombre es `grepl()`.
+:::
+
+::: {.webex-solution boton="Ver solución"}
+```{r}
+sum(grepl(patron, nombres))
+```
+
+Dos. «encuesta final DEFINITIVA.xlsx» tiene espacios y mayúsculas y no lleva fecha; «datos_año2.csv» contiene una eñe y tampoco lleva fecha.
+:::
+
+## 4. Documentar: README y diccionario de datos
+
+Unos datos sin documentación no se pueden reutilizar, ni siquiera por ti dentro de un año. Dos documentos básicos:
+
+- **README**: qué son los datos, quién los recogió, cuándo y cómo, qué contiene cada archivo, licencia y cómo citarlos.
+- **Diccionario de datos**: una fila por variable con su nombre, descripción, tipo, unidades, valores posibles y cómo se codifican los valores perdidos.
+
+`datos/encuesta.csv` es una encuesta **simulada** a 80 estudiantes. R ayuda a construir el esqueleto del diccionario:
+
+```{r}
+e <- read.csv("datos/encuesta.csv")
+diccionario <- data.frame(
+  variable  = names(e),
+  tipo      = sapply(e, class),
+  perdidos  = colSums(is.na(e)),
+  ejemplo   = sapply(e, function(x) as.character(x[!is.na(x)][1])),
+  descripcion = c("Identificador seudonimizado del participante", "Edad en años",
+                  "Grado que cursa", "Horas diarias de uso del móvil (autoinformadas)",
+                  "Nota media del expediente (5-10)"),
+  row.names = NULL)
+diccionario
+```
+
+### Ejercicio B.2 {.unnumbered}
+
+¿Cuántos participantes tienen **todas** las variables completas?
+
+```{r}
+#| include: false
+e <- read.csv("datos/encuesta.csv")
+```
+
+```{.r .huecos respuestas='["complete.cases"]'}
+sum(______(e))
+```
+
+::: {.callout-tip collapse="true"}
+## Pista
+La función `complete.cases()` devuelve TRUE para las filas sin valores perdidos.
+:::
+
+::: {.webex-solution boton="Ver solución"}
+```{r}
+sum(complete.cases(e))
+```
+
+`r sum(complete.cases(e))` de 80. Documenta los valores perdidos en el diccionario y explica en la metodología cómo los trataste.
+:::
+
+## 5. Datos personales: proteger antes de compartir
+
+Si tus datos proceden de personas (encuestas, entrevistas), el **Reglamento General de Protección de Datos** se aplica mientras puedan identificarlas. Antes de compartir:
+
+- **Seudonimiza**: sustituye nombres y correos por códigos (P001, P002…) y guarda la tabla de correspondencias aparte, protegida.
+- **Elimina identificadores indirectos** que combinados permitirían reconocer a alguien (edad exacta + grado + grupo pequeño): agrupa en intervalos.
+- **Pide el consentimiento** para la publicación de los datos desde el principio, en la hoja de información a los participantes.
+- Si no se pueden anonimizar, publica solo los **metadatos** y establece un acceso restringido.
+
+Ante la duda, consulta al servicio de protección de datos de la universidad y al comité de ética.
+
+## 6. Licencias y repositorios
+
+| Licencia | Permite | Recomendada para |
+|---|---|---|
+| **CC0** | Cualquier uso, sin obligación de citar (aunque citar sigue siendo buena práctica académica) | Datos y metadatos que se quieren reutilizar al máximo |
+| **CC BY 4.0** | Cualquier uso citando la fuente | La opción más habitual para datos de investigación |
+| **CC BY-NC** | Uso no comercial | Desaconsejada para datos: limita la reutilización e interoperabilidad |
+
+: Licencias para datos {#tbl-u8-licencias}
+
+Un **repositorio** de confianza asigna un DOI, conserva los datos a largo plazo y expone los metadatos para que se encuentren:
+
+| Repositorio | Tipo | Notas |
+|---|---|---|
+| **e-cienciaDatos** | Multidisciplinar de las universidades madrileñas (Consorcio Madroño) | Recomendado para investigadores de la UC3M |
+| **Zenodo** | Multidisciplinar (CERN) | Gratuito, DOI, integración con GitHub |
+| **Repositorios temáticos** | Por disciplina (ICPSR, CESSDA…) | Más visibles en su comunidad |
+| **re3data.org** | Directorio de repositorios | Para encontrar el adecuado a tu área |
+
+: Dónde depositar los datos {#tbl-u8-repos}
+
+Una vez depositados, **cita los datos** como cualquier otra fuente, con su DOI (APA, Unidad 4):
+
+> Apellido, N. (2025). *Encuesta sobre uso del móvil y rendimiento académico en estudiantes de grado* [Conjunto de datos]. e-cienciaDatos. https://doi.org/10.21950/XXXXXX
+
+## Laboratorio: ¿cómo de FAIR son tus datos? {#lab-u8-fair}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · cálculo en tu navegador
+:::
+
+Marca lo que cumplen los datos de tu TFG (o los de un artículo que hayas leído). Verás cuánto cumple cada principio y qué mejorar primero.
+
+```{ojs}
+//| echo: false
+{
+  const items = [
+    ["F", "Tienen un identificador persistente (DOI)"],
+    ["F", "Tienen título, descripción y palabras clave"],
+    ["A", "Se pueden descargar o hay un procedimiento claro para pedirlos"],
+    ["A", "Los metadatos son públicos aunque los datos estén restringidos"],
+    ["I", "Están en formatos abiertos (CSV, TXT, JSON) y no solo en .xlsx o PDF"],
+    ["I", "Usan formatos estándar (fechas AAAA-MM-DD, códigos de país ISO)"],
+    ["R", "Tienen una licencia explícita (CC BY, CC0)"],
+    ["R", "Tienen un README y un diccionario de datos"],
+    ["R", "Explican cómo se recogieron y procesaron"]
+  ];
+  const caja = html`<div></div>`;
+  const fs = document.createElement("fieldset");
+  fs.innerHTML = `<legend>Qué cumplen tus datos</legend>` + items.map(([l, t], i) =>
+    `<div class="form-check"><input class="form-check-input" type="checkbox" id="fair-${i}"><label class="form-check-label" style="margin-left:.4rem" for="fair-${i}"><strong>${l}</strong> · ${t}</label></div>`).join("");
+  const out = document.createElement("div"); out.setAttribute("role", "status");
+  const nombres = {F: "Encontrables", A: "Accesibles", I: "Interoperables", R: "Reutilizables"};
+  const pinta = () => {
+    const ok = items.map((_, i) => fs.querySelector(`#fair-${i}`).checked);
+    const por = Object.keys(nombres).map(l => { const ids = items.map((it, i) => it[0] === l ? i : -1).filter(i => i >= 0); return [l, ids.filter(i => ok[i]).length, ids.length]; });
+    const peor = por.slice().sort((a, b) => a[1] / a[2] - b[1] / b[2])[0];
+    out.innerHTML = `<ul>${por.map(([l, n, t]) => `<li><span class="${n === t ? "lab-bien" : n > 0 ? "lab-medio" : "lab-mal"}">${nombres[l]}: ${n} de ${t}</span></li>`).join("")}</ul>` +
+      (ok.every(Boolean) ? `<p class="lab-bien">Tus datos cumplen todos los puntos.</p>` : `<p>Empieza por mejorar lo que hace tus datos <strong>${nombres[peor[0]].toLowerCase()}</strong>.</p>`);
+  };
+  fs.addEventListener("change", pinta); pinta();
+  caja.append(fs, out);
+  return caja;
+}
+```
+:::
+
+## Casos prácticos resueltos
+
+::: {.callout-note appearance="simple" icon="false"}
+## Caso 1 · Publicar los datos de una encuesta de TFG
+Una estudiante ha encuestado a 120 compañeros sobre el uso de la IA generativa.
+
+1. **Consentimiento**: la hoja de información ya decía que los datos anonimizados se publicarían con fines de investigación.
+2. **Anonimización**: elimina la marca temporal y el correo, agrupa la edad en intervalos (18-20, 21-23, 24 o más) y revisa las respuestas abiertas para quitar nombres.
+3. **Formato**: exporta a CSV en UTF-8; las escalas, como números con su significado en el diccionario.
+4. **Documentación**: README (objetivo, fechas, muestra, cuestionario adjunto) y diccionario de datos.
+5. **Depósito**: e-cienciaDatos o Zenodo, licencia CC BY 4.0; cita el DOI en la metodología del TFG.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Caso 2 · Un plan de gestión de datos en media página
+Para un TFM con entrevistas: **qué datos** (audio, transcripciones, notas), **dónde se guardan** (OneDrive institucional cifrado, nunca en un servicio personal), **quién accede** (la estudiante y su tutora), **cuánto tiempo** (los audios se borran tras transcribir), **qué se publica** (solo la guía de entrevista y los códigos del análisis; las transcripciones no, porque no se pueden anonimizar sin perder su valor).
+:::
+
+## Ejercicios graduados
+
+**Básico.** Renombra los archivos de una carpeta de tu TFG siguiendo la convención de la sección 3.
+
+::: {.webex-solution boton="Ver solución"}
+Fecha AAAA-MM-DD al principio, palabras en minúscula unidas con guion bajo y versión explícita: `2025-04-02_entrevistas_transcripcion_v2.docx`.
+:::
+
+**Intermedio.** Completa el diccionario de datos de `encuesta.csv` con las unidades y los valores posibles de cada variable.
+
+::: {.webex-solution boton="Ver solución"}
+Añade columnas `unidades` (años, horas/día, puntos) y `valores` («18-30», las cuatro titulaciones, «5-10»), y una nota: «Los valores perdidos se codifican como celda vacía».
+:::
+
+**Avanzado.** Busca en re3data.org un repositorio temático para tu disciplina y compáralo con Zenodo y e-cienciaDatos: DOI, licencias, límites de tamaño y visibilidad.
+
+::: {.webex-solution boton="Ver orientación"}
+Valora si el repositorio está certificado (CoreTrustSeal), si asigna DOI, qué metadatos pide, si permite acceso restringido y quién lo usa en tu área. Un repositorio temático suele dar más visibilidad en la comunidad; uno multidisciplinar es más sencillo.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-u8-fair titulo="¿Qué principio FAIR mejora?" categorias="Encontrable|Accesible|Interoperable|Reutilizable"}
+- Depositar los datos en un repositorio que asigna un DOI → Encontrable
+- Guardar la tabla en CSV en lugar de en una hoja de Excel con colores → Interoperable
+- Añadir una licencia CC BY 4.0 y un README → Reutilizable
+- Explicar cómo solicitar unos datos de acceso restringido → Accesible
+- Escribir las fechas como 2025-03-14 → Interoperable
+:::
+
+::: {.clasificar #ia-u8-personales titulo="¿Se puede publicar tal cual?" categorias="Sí|No, hay que tratarlo antes"}
+- Una tabla con nombre, correo y respuestas de cada participante → No, hay que tratarlo antes
+- Las respuestas con un código P001, P002… y la edad agrupada en intervalos → Sí
+- Transcripciones de entrevistas que mencionan el lugar de trabajo de cada persona → No, hay que tratarlo antes
+- El cuestionario vacío utilizado → Sí
+:::
+
+## Errores frecuentes
+- **Guardar los datos solo en tu portátil** o en un servicio personal sin copia de seguridad.
+- **Editar los datos brutos** en lugar de trabajar sobre una copia procesada.
+- **Publicar sin licencia**: legalmente, nadie puede reutilizarlos.
+- **Compartir datos personales** pensando que basta con borrar el nombre.
+- **Depositar en una web personal** en lugar de en un repositorio con DOI.
+
+## Práctica
+
+Escribe el README y el diccionario de datos de los datos de tu TFG (o de un conjunto de datos de un artículo de tu área que no los tenga).
+
+## Reto evaluable {#reto-u8}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto de la ampliación B · Preparar unos datos para publicarlos
+1. Elige unos datos propios (o `encuesta.csv`) y organízalos con la estructura y los nombres de la sección 3.
+2. Escribe el README y el diccionario de datos.
+3. Revisa si contienen datos personales y describe cómo los anonimizarías.
+4. Elige licencia y repositorio, justifícalo y redacta la cita de los datos en APA.
+
+**Entrega:** un informe hecho con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. La «I» de FAIR significa {{< mcq "inmediatos" "*interoperables" "íntegros" >}}
+2. Unos datos con acceso restringido no pueden ser FAIR. {{< torf false >}}
+3. El formato recomendado para las fechas es {{< mcq "14/03/2025" "*2025-03-14" "14 de marzo de 2025" >}}
+4. El documento que describe cada variable de un conjunto de datos es el diccionario de {{< fitb "datos" ignorecase=true >}}
+5. Borrar el nombre de los participantes basta siempre para anonimizar una encuesta. {{< torf false >}}
+6. La licencia más habitual para datos de investigación que exige citar la fuente es {{< mcq "CC BY-NC" "*CC BY 4.0" "Todos los derechos reservados" >}}
+7. El repositorio de datos de las universidades madrileñas es e-ciencia{{< fitb "Datos" ignorecase=true >}}
+8. ¿Por qué depositar en un repositorio en lugar de en una web personal?
+
+{{< longmcq "Porque es más rápido" "*Porque asigna un DOI, conserva los datos a largo plazo y los hace encontrables" "Porque así nadie puede descargarlos" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Formatos y vocabularios compartidos.
+- FAIR no es lo mismo que abierto.
+- ISO 8601: se ordena y lo leen bien las máquinas.
+- Nombre, tipo, unidades, valores y perdidos.
+- Los identificadores indirectos también permiten reconocer a alguien.
+- Permite cualquier uso citando.
+- Consorcio Madroño.
+- Persistencia y visibilidad.
+:::
+
+## Recursos complementarios
+
+| Recurso | Para qué sirve |
+|---|---|
+| [e-cienciaDatos](https://edatos.consorciomadrono.es/) | Repositorio de datos del Consorcio Madroño |
+| [Zenodo](https://zenodo.org/) | Repositorio multidisciplinar con DOI |
+| [re3data.org](https://www.re3data.org/) | Directorio de repositorios de datos |
+| [Argos (OpenAIRE)](https://argos.openaire.eu/) | Herramienta para redactar planes de gestión de datos |
+| [GO FAIR](https://www.go-fair.org/fair-principles/) | Explicación detallada de cada principio FAIR |
