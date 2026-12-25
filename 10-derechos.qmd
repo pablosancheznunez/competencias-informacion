@@ -1,0 +1,251 @@
+# Ampliación D. Derechos de autor y licencias en el trabajo académico {#sec-u10}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Distinguir qué protege el derecho de autor y qué excepciones permiten usar obras ajenas en el trabajo académico (cita, ilustración de la enseñanza, investigación).
+- Elegir y aplicar licencias Creative Commons a tu trabajo y reutilizar correctamente materiales con licencia.
+- Decidir cómo depositar tu TFG o tus artículos en acceso abierto respetando los derechos cedidos.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario de la unidad
+[Derecho de autor](92-glosario.qmd#gl-derecho-autor) · [Dominio público](92-glosario.qmd#gl-dominio-publico) · [Derecho de cita](92-glosario.qmd#gl-derecho-cita) · [Licencia Creative Commons](92-glosario.qmd#gl-cc) · [Cesión de derechos](92-glosario.qmd#gl-cesion)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Hagedorn, G.; Mietchen, D.; Morris, R. A.; Agosti, D.; Penev, L.; Berendsohn, W. G.; Hobern, D. (2011). [Creative Commons licenses and the non-commercial condition: Implications for the re-use of biodiversity information](https://doi.org/10.3897/zookeys.150.2189). *ZooKeys*, 150, 127-149.
+:::
+
+::: {.callout-warning appearance="simple"}
+Esta unidad es una introducción orientativa, no asesoramiento jurídico. Ante dudas concretas, consulta al servicio de biblioteca o al servicio jurídico de tu universidad.
+:::
+
+## 1. Qué protege el derecho de autor
+
+En España, el **derecho de autor** (regulado por la Ley de Propiedad Intelectual) protege las **obras originales**: textos, imágenes, fotografías, música, programas, bases de datos. Nace con la creación, sin necesidad de registro, e incluye:
+
+- **Derechos morales**: ser reconocido como autor y que se respete la integridad de la obra. No se pueden ceder.
+- **Derechos de explotación**: reproducir, distribuir, comunicar públicamente y transformar la obra. Se pueden ceder o licenciar.
+
+No se protegen las **ideas**, los **datos** en sí (aunque sí las bases de datos como conjunto) ni las obras en **dominio público**: en general, 70 años después de la muerte del autor en el caso de autores fallecidos después de 1987 en España (para autores anteriores, el plazo es de 80 años).
+
+## 2. Usar obras ajenas: la cita y otras excepciones
+
+La ley permite usar fragmentos de obras ajenas sin pedir permiso cuando se cumplen las condiciones del **derecho de cita**:
+
+| Condición | Significa |
+|---|---|
+| Obra ya divulgada | Publicada o hecha pública por su autor |
+| Fragmentos o, en obras plásticas o fotográficas aisladas, la obra entera | Lo necesario, no más |
+| Finalidad de análisis, comentario o juicio crítico, o docente o de investigación | La cita sirve a tu argumento |
+| Indicando la fuente y el autor | Siempre (Unidades 4 y 5) |
+
+: Condiciones del derecho de cita {#tbl-u10-cita}
+
+Pegar una figura ajena en tu TFG para **comentarla** suele estar amparado por la cita; usarla como **decoración** de la portada, no. Para las imágenes, busca primero materiales con licencias abiertas o en dominio público (Wikimedia Commons, Openverse, colecciones de museos con contenidos abiertos).
+
+## 3. Las licencias Creative Commons
+
+Las licencias **Creative Commons** permiten a los autores autorizar por adelantado ciertos usos de su obra. Combinan cuatro condiciones:
+
+| Condición | Sigla | Significa |
+|---|---|---|
+| Reconocimiento | BY | Hay que citar al autor (todas las licencias la incluyen) |
+| No comercial | NC | No se permite el uso comercial |
+| Sin obras derivadas | ND | No se permite modificar la obra |
+| Compartir igual | SA | Las obras derivadas deben usar la misma licencia |
+
+: Condiciones de las licencias Creative Commons {#tbl-u10-cc}
+
+Además, **CC0** permite renunciar a todos los derechos posibles. En investigación, **CC BY** es la licencia más recomendada para artículos y **CC BY o CC0** para datos. @hagedorn2011 explican por qué la condición NC, que parece prudente, limita mucho la reutilización: no está claro qué es «comercial» (¿una revista con anuncios? ¿una editorial universitaria que vende libros?), y quien quiera reutilizar con seguridad acabará por no usar la obra.
+
+`datos/imagenes.csv` contiene diez imágenes (ficticias) con su licencia. ¿Cuáles puedes usar en un artículo de una revista comercial, modificándolas?
+
+```{r}
+im <- read.csv("datos/imagenes.csv")
+im
+permite <- !grepl("NC|ND", im$licencia) & im$licencia != "Todos los derechos reservados"
+im$titulo[permite]
+```
+
+### Ejercicio D.1 {.unnumbered}
+
+¿Cuántas imágenes podrías usar sin modificarlas en una presentación de clase (uso no comercial)? Son válidas todas salvo las de «Todos los derechos reservados».
+
+```{r}
+#| include: false
+im <- read.csv("datos/imagenes.csv")
+```
+
+```{.r .huecos respuestas='["!="]'}
+sum(im$licencia ______ "Todos los derechos reservados")
+```
+
+::: {.callout-tip collapse="true"}
+## Pista
+Cuenta las que **no** son iguales: el operador es `!=`.
+:::
+
+::: {.webex-solution boton="Ver solución"}
+```{r}
+sum(im$licencia != "Todos los derechos reservados")
+```
+
+`r sum(im$licencia != "Todos los derechos reservados")` imágenes. Con licencia, recuerda citar al autor, la fuente y la licencia (por ejemplo: «Foto: Ana Ruiz, CC BY-SA 4.0»). Las de todos los derechos reservados podrían usarse solo si encajan en el derecho de cita.
+:::
+
+## Laboratorio: elige una licencia {#lab-u10-cc}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+Responde a tres preguntas sobre cómo quieres que se use tu obra (tu TFG, unas diapositivas, unos datos). El laboratorio te indica la licencia Creative Commons correspondiente y sus consecuencias.
+
+```{ojs}
+//| echo: false
+{
+  const raiz = html`<div style="display:grid;gap:.5rem;max-width:34rem">
+    <label>¿Se puede usar con fines comerciales? <select class="form-select form-select-sm u10-c"><option value="si">Sí</option><option value="no">No</option></select></label>
+    <label>¿Se puede modificar? <select class="form-select form-select-sm u10-m"><option value="si">Sí</option><option value="sa">Sí, si se comparte con la misma licencia</option><option value="no">No</option></select></label>
+    <label>¿Renuncias incluso a que te citen obligatoriamente? <select class="form-select form-select-sm u10-r"><option value="no">No</option><option value="si">Sí (solo para datos o materiales sencillos)</option></select></label>
+    <div role="status" aria-live="polite" class="u10-out"></div></div>`;
+  const pinta = () => {
+    const c = raiz.querySelector(".u10-c").value, m = raiz.querySelector(".u10-m").value, r = raiz.querySelector(".u10-r").value;
+    let lic = r === "si" ? "CC0 1.0" : "CC BY" + (c === "no" ? "-NC" : "") + (m === "no" ? "-ND" : m === "sa" ? "-SA" : "") + " 4.0";
+    const nota = lic === "CC BY 4.0" ? ["lab-bien", "La licencia más abierta con reconocimiento: la recomendada para artículos y materiales docentes abiertos."]
+      : lic === "CC0 1.0" ? ["lab-bien", "Máxima reutilización; recomendable para datos y metadatos (citar sigue siendo buena práctica académica)."]
+      : lic.includes("NC") || lic.includes("ND") ? ["lab-medio", "Limita la reutilización: muchos repositorios, revistas y proyectos no podrán usar tu obra. Úsala solo si tienes una razón clara."]
+      : ["lab-medio", "Obliga a que las obras derivadas sean también abiertas, pero puede impedir combinarla con materiales de otras licencias."];
+    raiz.querySelector(".u10-out").innerHTML = `<p>Tu licencia: <strong>${lic}</strong></p><p class="${nota[0]}">${nota[1]}</p>`;
+  };
+  raiz.addEventListener("change", pinta); pinta();
+  return raiz;
+}
+```
+:::
+
+## 4. Tu TFG y tus artículos: qué derechos cedes
+
+- **TFG y TFM**: la mayoría de las universidades permiten (o piden) depositarlos en el repositorio institucional (en la UC3M, e-Archivo). Tú conservas los derechos y eliges la licencia; si incluyes imágenes ajenas sin licencia, puede que tengas que retirarlas o justificarlas como cita en la versión pública.
+- **Artículos**: al publicar en una revista por suscripción sueles **ceder** los derechos de explotación a la editorial, pero muchas permiten depositar la versión aceptada (*postprint*) en un repositorio, a veces tras un embargo. Consulta su política en **Sherpa Romeo** o **Dulcinea** (revistas españolas).
+- **Ley de la Ciencia**: en España, la Ley 14/2011 (reformada en 2022) obliga a depositar en acceso abierto las publicaciones de investigación financiada con fondos públicos.
+
+## Casos prácticos resueltos
+
+::: {.callout-note appearance="simple" icon="false"}
+## Caso 1 · Las imágenes de un TFG sobre diseño de carteles
+Una estudiante analiza 20 carteles publicitarios de los años sesenta.
+
+1. **Situación**: los carteles siguen protegidos, pero los analiza y comenta en el texto: se acogen al derecho de cita, con autor y fuente.
+2. **Portada**: quería usar uno de ellos como decoración; lo sustituye por una imagen propia.
+3. **Depósito**: deposita el TFG en el repositorio con licencia CC BY 4.0 para su texto, aclarando que las imágenes citadas mantienen sus derechos.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Caso 2 · Reutilizar una figura en un artículo
+Un investigador quiere adaptar una figura de un artículo publicado con licencia CC BY-NC en una revista comercial. Como la revista es comercial, la condición NC puede impedirlo: pide permiso a los autores o redibuja una figura propia a partir de los datos, citando la fuente.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Busca en Openverse o Wikimedia Commons una imagen para tu TFG y escribe su atribución completa.
+
+::: {.webex-solution boton="Ver solución"}
+Incluye título (si lo tiene), autor, fuente con enlace y licencia con enlace: «"Biblioteca" de Ana Ruiz, Wikimedia Commons, CC BY-SA 4.0». Si la modificas, indícalo («adaptada de…»).
+:::
+
+**Intermedio.** Busca en Sherpa Romeo la política de una revista en la que te gustaría publicar. ¿Qué versión puedes depositar y cuándo?
+
+::: {.webex-solution boton="Ver solución"}
+Anota si permite depositar el preprint, la versión aceptada o la publicada, con qué embargo y con qué licencia. Si la revista es de acceso abierto con CC BY, puedes depositar la versión publicada sin esperar.
+:::
+
+**Avanzado.** Revisa todas las figuras e imágenes de un trabajo tuyo y clasifícalas: propias, con licencia abierta, en dominio público o amparadas por la cita. Corrige las que no tengan base.
+
+::: {.webex-solution boton="Ver solución"}
+Haz una tabla con la imagen, el origen, la licencia o la base legal y la atribución. Las que solo decoran y no tienen licencia deben sustituirse.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-u10-uso titulo="¿Puedes usarla así?" categorias="Sí|No sin permiso"}
+- Una foto CC BY en una presentación pública, citando al autor → Sí
+- Un fragmento de un artículo citado entre comillas para comentarlo en tu TFG → Sí
+- Una imagen CC BY-ND recortada y coloreada → No sin permiso
+- Una ilustración con todos los derechos reservados como portada decorativa del TFG → No sin permiso
+- Un gráfico CC BY-NC en un libro de una editorial comercial → No sin permiso
+:::
+
+::: {.clasificar #ia-u10-licencia titulo="¿Qué licencia recomendarías?" categorias="CC BY|CC0|CC BY-SA"}
+- Un artículo de investigación que quieres que se difunda al máximo → CC BY
+- Un conjunto de datos que quieres que se reutilice sin restricciones → CC0
+- Unos apuntes que quieres que sigan siendo abiertos si alguien los mejora → CC BY-SA
+:::
+
+## Errores frecuentes
+- **Pensar que todo lo que está en internet se puede usar**: estar en línea no significa estar libre de derechos.
+- **Citar la imagen pero no la licencia**, o no indicar que se ha modificado.
+- **Elegir NC «por si acaso»**, sin saber que limita la reutilización académica.
+- **Firmar la cesión de derechos de un artículo** sin comprobar qué versión podrás depositar.
+
+## Práctica
+
+Revisa las imágenes de tu próximo trabajo y añade a cada una su atribución y su licencia o la justificación de la cita.
+
+## Reto evaluable {#reto-u10}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto de la ampliación D · Derechos de tu trabajo
+1. Elige un trabajo tuyo con imágenes o materiales ajenos.
+2. Clasifica cada material ajeno según su base legal y corrige las atribuciones.
+3. Elige una licencia para tu trabajo y justifícala.
+4. Comprueba en Sherpa Romeo o Dulcinea la política de una revista en la que podrías publicarlo.
+
+**Entrega:** un informe hecho con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. El derecho de autor protege las ideas aunque no estén expresadas en una obra. {{< torf false >}}
+2. Los derechos que no se pueden ceder son los derechos {{< mcq "de explotación" "*morales" "comerciales" >}}
+3. La condición de Creative Commons que obliga a citar al autor es {{< fitb "BY" ignorecase=true >}}
+4. La condición ND significa {{< mcq "no comercial" "*sin obras derivadas" "compartir igual" >}}
+5. Usar un fragmento ajeno para comentarlo, citando la fuente, puede ampararse en el derecho de {{< fitb "cita" ignorecase=true >}}
+6. La condición NC facilita la reutilización académica. {{< torf false >}}
+7. La herramienta para consultar las políticas de autoarchivo de las revistas es Sherpa {{< fitb "Romeo" ignorecase=true >}}
+8. ¿Qué licencia se recomienda para los datos de investigación?
+
+{{< longmcq "Todos los derechos reservados" "*CC0 o CC BY" "CC BY-NC-ND" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Protege la expresión, no la idea.
+- Reconocimiento e integridad.
+- Todas las licencias CC la incluyen.
+- *No Derivatives*.
+- Con las condiciones de la tabla.
+- No está claro qué es comercial.
+- Dulcinea para revistas españolas.
+- Máxima reutilización.
+:::
+
+## Recursos complementarios
+
+| Recurso | Para qué sirve |
+|---|---|
+| [Creative Commons](https://creativecommons.org/choose/) | Elegir licencia y obtener el texto para tu obra |
+| [Openverse](https://openverse.org/) | Buscar imágenes y sonidos con licencias abiertas |
+| [Sherpa Romeo](https://v2.sherpa.ac.uk/romeo/) | Políticas de autoarchivo de revistas internacionales |
+| [e-Archivo UC3M](https://e-archivo.uc3m.es/) | Repositorio institucional de la UC3M |

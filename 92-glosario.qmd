@@ -183,3 +183,60 @@ Servicio que conserva los datos a largo plazo, les asigna un identificador persi
 
 ### Seudonimización {#gl-seudonimizacion}
 Sustitución de los datos que identifican a una persona por códigos, guardando aparte la correspondencia. → [Ampliación B](08-datos-fair.qmd)
+
+### Lectura crítica {#gl-lectura-critica}
+Evaluación sistemática de un estudio: su pregunta, diseño, muestra, medidas, resultados y conclusiones. → [Ampliación C](09-lectura-critica.qmd)
+
+### Diseño del estudio {#gl-diseno}
+Plan que determina cómo se obtienen los datos (experimental, observacional, transversal, longitudinal) y qué preguntas puede responder. → [Ampliación C](09-lectura-critica.qmd)
+
+### Riesgo absoluto {#gl-riesgo-absoluto}
+Probabilidad de que ocurra un resultado en un grupo; la diferencia entre dos grupos es la reducción absoluta. → [Ampliación C](09-lectura-critica.qmd)
+
+### Riesgo relativo {#gl-riesgo-relativo}
+Cociente entre los riesgos de dos grupos; puede hacer parecer grandes diferencias absolutas pequeñas. → [Ampliación C](09-lectura-critica.qmd)
+
+### Causalidad {#gl-causalidad}
+Relación en la que un cambio en una variable produce un cambio en otra; requiere diseños que descarten otras explicaciones. → [Ampliación C](09-lectura-critica.qmd)
+
+### Derecho de autor {#gl-derecho-autor}
+Conjunto de derechos morales y de explotación que la ley reconoce a quien crea una obra original. → [Ampliación D](10-derechos.qmd)
+
+### Dominio público {#gl-dominio-publico}
+Situación de las obras cuyos derechos de explotación han expirado y pueden usarse libremente, respetando la autoría. → [Ampliación D](10-derechos.qmd)
+
+### Derecho de cita {#gl-derecho-cita}
+Excepción legal que permite incluir fragmentos de obras divulgadas para su análisis, comentario o juicio crítico, indicando la fuente. → [Ampliación D](10-derechos.qmd)
+
+### Cesión de derechos {#gl-cesion}
+Transferencia de derechos de explotación de una obra, por ejemplo de los autores a una editorial al publicar. → [Ampliación D](10-derechos.qmd)
+
+### Revista depredadora {#gl-depredadora}
+Revista que antepone el beneficio económico a la erudición, con información engañosa, malas prácticas editoriales, opacidad o captación agresiva. → [Ampliación E](11-revistas.qmd)
+
+### APC {#gl-apc}
+Tasa de procesamiento de artículos que cobran algunas revistas de acceso abierto por publicar (Article Processing Charge). → [Ampliación E](11-revistas.qmd)
+
+### Acceso abierto diamante {#gl-diamante}
+Modelo en el que la revista es gratuita para autores y lectores y la financian instituciones o sociedades. → [Ampliación E](11-revistas.qmd)
+
+### DOAJ {#gl-doaj}
+Directory of Open Access Journals: directorio de revistas de acceso abierto que cumplen criterios de calidad. → [Ampliación E](11-revistas.qmd)
+
+### Indicador de revista {#gl-indicador-revista}
+Medida de las citas medias de una revista (factor de impacto, CiteScore, SJR) que no evalúa artículos ni personas concretas. → [Ampliación E](11-revistas.qmd)
+
+### Identidad digital {#gl-identidad}
+Conjunto de información sobre una persona investigadora disponible en la web: perfiles, publicaciones, identificadores. → [Ampliación F](12-identidad.qmd)
+
+### ORCID {#gl-orcid}
+Identificador único y permanente de 16 caracteres para personas investigadoras. → [Ampliación F](12-identidad.qmd)
+
+### Firma científica {#gl-firma}
+Forma normalizada del nombre de autor y de la afiliación que se usa en todas las publicaciones. → [Ampliación F](12-identidad.qmd)
+
+### Perfil académico {#gl-perfil}
+Página que reúne la actividad de una persona investigadora en un servicio (ORCID, Google Scholar, repositorio). → [Ampliación F](12-identidad.qmd)
+
+### Índice h {#gl-indice-h}
+Mayor número h tal que una persona tiene h trabajos con al menos h citas cada uno. → [Ampliación F](12-identidad.qmd)

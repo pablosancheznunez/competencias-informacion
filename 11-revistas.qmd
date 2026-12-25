@@ -1,0 +1,262 @@
+# Ampliación E. Elegir revista y evitar las revistas depredadoras {#sec-u11}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Elegir una revista adecuada para publicar un trabajo a partir de su temática, su público, su calidad y sus condiciones.
+- Reconocer las señales de las revistas y congresos depredadores y comprobar la legitimidad de una revista.
+- Interpretar con prudencia los indicadores de las revistas y conocer los modelos de acceso abierto y sus costes.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario de la unidad
+[Revista depredadora](92-glosario.qmd#gl-depredadora) · [APC](92-glosario.qmd#gl-apc) · [Acceso abierto diamante](92-glosario.qmd#gl-diamante) · [DOAJ](92-glosario.qmd#gl-doaj) · [Indicador de revista](92-glosario.qmd#gl-indicador-revista)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Grudniewicz, A.; Moher, D.; Cobey, K. D. *et al.* (2019). [Predatory journals: No definition, no defence](https://doi.org/10.1038/d41586-019-03759-y). *Nature*, 576(7786), 210-212.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @shen2015 — El crecimiento de las revistas depredadoras: de unos 53 000 artículos en 2010 a unos 420 000 en 2014.
+
+## 1. Elegir dónde publicar
+
+La primera publicación de un TFM o de una tesis suele ser un artículo. Elegir bien la revista ahorra meses de rechazos:
+
+| Criterio | Qué comprobar |
+|---|---|
+| **Temática y público** | ¿Publica trabajos como el tuyo? Lee sus últimos números y su declaración de objetivos |
+| **Calidad y reconocimiento** | ¿Está indexada en bases reconocidas (Scopus, Web of Science, DOAJ, Latindex)? ¿La conocen en tu área? |
+| **Proceso editorial** | ¿Cuánto tarda en responder? ¿Qué tipo de revisión por pares usa? |
+| **Acceso y costes** | ¿Es de acceso abierto? ¿Cobra una tasa por publicar (APC)? ¿Tu universidad tiene un acuerdo con la editorial? |
+| **Políticas** | ¿Permite depositar en el repositorio (Ampliación D)? ¿Pide datos abiertos? ¿Qué dice sobre la IA generativa? |
+
+: Criterios para elegir revista {#tbl-u11-criterios}
+
+Una estrategia sencilla: mira **dónde publican los artículos que citas**. Si muchas de tus referencias vienen de dos o tres revistas, esas son candidatas naturales.
+
+## 2. Modelos de acceso abierto
+
+| Modelo | Quién paga | Ejemplo |
+|---|---|---|
+| **Suscripción** | Las bibliotecas pagan por leer | Revistas tradicionales |
+| **Oro (con APC)** | Los autores o sus instituciones pagan por publicar | Muchas revistas de grandes editoriales |
+| **Diamante** | Ni autores ni lectores: financian instituciones o sociedades | Muchas revistas universitarias españolas y latinoamericanas |
+| **Verde** | Autoarchivo de una versión en un repositorio | Depósito en e-Archivo de la UC3M |
+| **Híbrido** | Revista de suscripción que cobra APC por abrir un artículo | Criticado por cobrar dos veces |
+
+: Modelos de acceso abierto {#tbl-u11-modelos}
+
+## 3. Revistas depredadoras
+
+Las **revistas depredadoras** aprovechan el modelo de pago por publicar: cobran tasas, pero no ofrecen revisión por pares ni edición reales. Un panel de expertos reunido por @grudniewicz2019 acordó esta definición: entidades que anteponen su interés económico a la erudición y se caracterizan por información falsa o engañosa, desviación de las buenas prácticas editoriales y de publicación, falta de transparencia o solicitudes agresivas e indiscriminadas.
+
+::: {.callout-important}
+## Señales de alarma
+- **Correos no solicitados** con halagos («su excelente trabajo») invitando a publicar o a formar parte del comité editorial.
+- **Promesas de publicación en días** y revisión por pares que no existe o es superficial.
+- **Indicadores inventados** o confusos que imitan al factor de impacto.
+- **Nombres parecidos** a revistas prestigiosas, y temas muy amplios («Revista Internacional de Ciencias y Humanidades»).
+- **Información de contacto, tarifas o comité editorial** poco claros o que no se pueden verificar.
+- **Ausencia** de DOAJ o de bases reconocidas, pese a afirmar estar «indexada».
+:::
+
+`datos/revistas.csv` contiene seis revistas **ficticias** con algunos datos. ¿Cuáles tienen tiempos de revisión imposibles para una revisión por pares real?
+
+```{r}
+rev <- read.csv("datos/revistas.csv")
+rev
+rev$nombre[rev$dias_hasta_aceptacion < 14]
+```
+
+### Ejercicio E.1 {.unnumbered}
+
+¿Cuántas revistas de la tabla están en DOAJ y, además, no cobran APC?
+
+```{r}
+#| include: false
+rev <- read.csv("datos/revistas.csv")
+```
+
+```{.r .huecos respuestas='["0"]'}
+sum(rev$doaj == "si" & rev$apc_eur == ______)
+```
+
+::: {.callout-tip collapse="true"}
+## Pista
+No cobrar APC significa una tasa de `0` euros.
+:::
+
+::: {.webex-solution boton="Ver solución"}
+```{r}
+sum(rev$doaj == "si" & rev$apc_eur == 0)
+```
+
+`r sum(rev$doaj == "si" & rev$apc_eur == 0)`: son revistas de acceso abierto diamante. Que una revista cobre APC no la convierte en depredadora: muchas revistas legítimas lo hacen. Lo que importa es si ofrece un proceso editorial real.
+:::
+
+## Laboratorio: ¿es fiable esta revista? {#lab-u11-revista}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador
+:::
+
+Basado en la iniciativa *Think. Check. Submit.*: marca lo que has podido comprobar de una revista antes de enviarle tu trabajo.
+
+```{ojs}
+//| echo: false
+{
+  const items = [
+    "Conozco la revista o la conocen mis colegas y profesores",
+    "He leído artículos recientes y son de calidad y de mi tema",
+    "Está en DOAJ (si es de acceso abierto) o en Scopus o Web of Science",
+    "La editorial es conocida o pertenece a una universidad o sociedad científica",
+    "El comité editorial está formado por investigadores reales y verificables",
+    "Explica claramente su revisión por pares y sus plazos son realistas",
+    "Las tasas (si las hay) se indican claramente antes del envío",
+    "No me contactó con un correo no solicitado"
+  ];
+  const caja = html`<div></div>`;
+  const fs = document.createElement("fieldset");
+  fs.innerHTML = `<legend>Lo que he comprobado</legend>` + items.map((t, i) => `<div class="form-check"><input class="form-check-input" type="checkbox" id="u11-${i}"><label class="form-check-label" style="margin-left:.4rem" for="u11-${i}">${t}</label></div>`).join("");
+  const out = document.createElement("div"); out.setAttribute("role", "status");
+  const pinta = () => {
+    const n = items.filter((_, i) => fs.querySelector(`#u11-${i}`).checked).length;
+    out.innerHTML = `<p class="${n === items.length ? "lab-bien" : n >= 5 ? "lab-medio" : "lab-mal"}"><strong>${n} de ${items.length}</strong> · ${n === items.length ? "Puedes enviar con confianza." : n >= 5 ? "Comprueba los puntos que faltan antes de enviar." : "No envíes todavía: hay demasiadas dudas sobre la revista."}</p>`;
+  };
+  fs.addEventListener("change", pinta); pinta();
+  caja.append(fs, out);
+  return caja;
+}
+```
+:::
+
+## 4. Los indicadores de las revistas, con prudencia
+
+El **factor de impacto** (Journal Citation Reports), el **CiteScore** y el **SJR** (Scopus) miden citas medias de la revista. Sirven para orientarse dentro de un campo, pero:
+
+- No miden la calidad de **un artículo concreto** ni de sus autores.
+- No son comparables entre **disciplinas** con hábitos de citación distintos.
+- Pueden **manipularse** (autocitas de la revista, artículos de revisión).
+
+Los principios de evaluación responsable (DORA, CoARA) piden no usarlos para evaluar personas. En España, las agencias de evaluación y muchas convocatorias siguen teniéndolos en cuenta, junto con otros criterios. Infórmate de lo que pide tu área.
+
+## Casos prácticos resueltos
+
+::: {.callout-note appearance="simple" icon="false"}
+## Caso 1 · Un correo halagador
+Una estudiante de máster recibe un correo: «Hemos leído su excelente póster y le invitamos a publicar en *International Journal of Advanced Social Research*; aceptación en 7 días; tasa de 150 dólares».
+
+1. **Comprueba**: la revista no está en DOAJ; el comité editorial incluye nombres que no aparecen en ninguna universidad; la «revisión» de 7 días es imposible.
+2. **Decide**: no responde y avisa a su tutor. Envía su trabajo a una revista diamante española de su área, indexada en DOAJ y Scopus.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Caso 2 · Elegir entre tres revistas
+Un doctorando duda entre una revista de gran editorial con APC de 2500 euros, una revista diamante de una sociedad científica española y una revista de suscripción. Compara temática, plazos, indexación, coste (su universidad tiene un acuerdo transformativo con la editorial grande que cubre la APC) y política de autoarchivo, y elige la que mejor encaja con su público.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Haz una lista de las revistas que más aparecen en las referencias de tu TFG o TFM.
+
+::: {.webex-solution boton="Ver solución"}
+Exporta las referencias de Zotero (Unidades 4 y 5) y cuenta las revistas. Las más frecuentes son candidatas a publicar tu trabajo y a seguir sus nuevos números.
+:::
+
+**Intermedio.** Comprueba en DOAJ y en el portal de la biblioteca si dos revistas de tu área están indexadas, si cobran APC y si tu universidad tiene acuerdo con su editorial.
+
+::: {.webex-solution boton="Ver solución"}
+DOAJ indica si la revista cobra APC y su licencia. La biblioteca de la UC3M informa de los acuerdos transformativos vigentes que cubren las APC.
+:::
+
+**Avanzado.** Elige una revista para un trabajo tuyo justificando cada criterio de la tabla de la sección 1.
+
+::: {.webex-solution boton="Ver solución"}
+Escribe un párrafo por criterio con datos concretos (artículos parecidos publicados, indexación, plazos, coste, políticas). Prepara una segunda opción por si el artículo es rechazado.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-u11-senal titulo="¿Señal de alarma o señal de confianza?" categorias="Señal de alarma|Señal de confianza"}
+- Promete aceptar tu artículo en cinco días → Señal de alarma
+- Está indexada en DOAJ y publica sus políticas editoriales → Señal de confianza
+- Te invita por correo a formar parte del comité editorial sin conocerte → Señal de alarma
+- Pertenece a una sociedad científica de tu área → Señal de confianza
+- Anuncia un «factor de impacto» calculado por una empresa desconocida → Señal de alarma
+:::
+
+::: {.clasificar #ia-u11-modelo titulo="¿Qué modelo de acceso es?" categorias="Diamante|Oro con APC|Verde|Híbrido"}
+- La revista es gratuita para autores y lectores → Diamante
+- Depositas tu versión aceptada en el repositorio de la universidad → Verde
+- Pagas una tasa para que el artículo sea abierto en una revista de acceso abierto → Oro con APC
+- Pagas para abrir un artículo en una revista de suscripción → Híbrido
+:::
+
+## Errores frecuentes
+- **Elegir la revista solo por el factor de impacto**, sin mirar si publica trabajos como el tuyo.
+- **Responder a correos no solicitados** de revistas o congresos desconocidos.
+- **Pagar una APC sin comprobar** si tu universidad tiene un acuerdo que la cubra.
+- **Enviar el mismo artículo a dos revistas a la vez**, algo que se considera mala práctica.
+
+## Práctica
+
+Identifica tres revistas posibles para tu trabajo y aplica a cada una el laboratorio de esta unidad.
+
+## Reto evaluable {#reto-u11}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto de la ampliación E · ¿Dónde publico?
+1. Identifica cinco revistas candidatas para un trabajo tuyo.
+2. Compáralas en una tabla con los criterios de la sección 1.
+3. Comprueba su legitimidad con el laboratorio y fuentes externas (DOAJ, bases de datos).
+4. Elige una y justifica la decisión, con una segunda opción.
+
+**Entrega:** un informe hecho con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. La tasa que cobran algunas revistas por publicar en acceso abierto se llama {{< fitb "APC" ignorecase=true >}}
+2. Una revista gratuita para autores y lectores es de acceso abierto {{< mcq "verde" "*diamante" "híbrido" >}}
+3. Cobrar una APC convierte a una revista en depredadora. {{< torf false >}}
+4. El directorio de revistas de acceso abierto de calidad es {{< fitb "DOAJ" ignorecase=true >}}
+5. Una revisión por pares real puede completarse en tres días. {{< torf false >}}
+6. El factor de impacto mide la calidad de cada artículo de la revista. {{< torf false >}}
+7. Una buena forma de encontrar revistas candidatas es mirar {{< mcq "los anuncios en redes sociales" "*dónde publican los artículos que citas" "las revistas con nombres más largos" >}}
+8. ¿Qué caracteriza a una revista depredadora según el consenso de expertos?
+
+{{< longmcq "Que es de acceso abierto" "*Que antepone el beneficio económico a la erudición, con información engañosa, malas prácticas, opacidad o captación agresiva" "Que tiene un factor de impacto bajo" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- *Article Processing Charge*.
+- Financiada por instituciones.
+- Muchas revistas legítimas cobran APC.
+- *Directory of Open Access Journals*.
+- Es una señal de alarma.
+- Es una media de la revista.
+- Las referencias muestran tu comunidad.
+- Definición de Grudniewicz y colaboradores.
+:::
+
+## Recursos complementarios
+
+| Recurso | Para qué sirve |
+|---|---|
+| [Think. Check. Submit.](https://thinkchecksubmit.org/) | Lista de comprobación para elegir revista |
+| [DOAJ](https://doaj.org/) | Directorio de revistas de acceso abierto de calidad |
+| [Latindex](https://www.latindex.org/) | Revistas académicas de Iberoamérica |
+| [Biblioteca UC3M · Publicar](https://www.uc3m.es/biblioteca) | Acuerdos con editoriales y apoyo a la publicación |

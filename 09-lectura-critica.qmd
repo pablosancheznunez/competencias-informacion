@@ -1,0 +1,246 @@
+# Ampliación C. Leer críticamente un artículo científico {#sec-u9}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Leer un artículo científico de forma estratégica: qué partes leer primero y qué preguntas hacerse.
+- Evaluar el diseño, la muestra, los resultados y las conclusiones de un estudio.
+- Distinguir riesgo relativo y absoluto, y detectar conclusiones que van más allá de los datos.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario de la unidad
+[Lectura crítica](92-glosario.qmd#gl-lectura-critica) · [Diseño del estudio](92-glosario.qmd#gl-diseno) · [Riesgo absoluto](92-glosario.qmd#gl-riesgo-absoluto) · [Riesgo relativo](92-glosario.qmd#gl-riesgo-relativo) · [Causalidad](92-glosario.qmd#gl-causalidad)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Greenhalgh, T. (1997). [How to read a paper: Getting your bearings (deciding what the paper is about)](https://doi.org/10.1136/bmj.315.7102.243). *BMJ*, 315(7102), 243-246.
+:::
+
+## 1. Leer con estrategia
+
+Un artículo no se lee como una novela, de principio a fin. @greenhalgh1997 propone empezar por decidir **de qué trata** y **si merece la pena** seguir: qué pregunta se plantea, qué diseño usa y si ese diseño puede responderla.
+
+```{dot}
+//| label: fig-u9-lectura
+//| fig-cap: "Un orden de lectura eficaz para artículos científicos."
+//| fig-alt: "Cinco pasos: título y resumen para decidir si es relevante; figuras y tablas para ver los resultados; métodos para evaluar el diseño; discusión y limitaciones para ver cómo interpretan los autores; e introducción y referencias para situar el estudio."
+digraph {
+  bgcolor="white"; pad=0.2; rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#1a4d8f", fontname="Helvetica", fontsize=10];
+  edge [color="#45433f"];
+  a [label="Título y resumen\n¿es relevante?"]; b [label="Figuras y tablas\n¿qué encontraron?"]; c [label="Métodos\n¿cómo lo hicieron?", fillcolor="#fff7e0"]; d [label="Discusión\n¿qué concluyen?"]; e [label="Introducción\n¿qué se sabía?"];
+  a -> b -> c -> d -> e;
+}
+```
+
+## 2. Las preguntas de la lectura crítica
+
+| Parte | Preguntas |
+|---|---|
+| **Pregunta** | ¿Es clara? ¿Es la misma en la introducción, los métodos y las conclusiones? |
+| **Diseño** | ¿Es experimental (con asignación aleatoria) u observacional? ¿Puede responder a la pregunta? |
+| **Muestra** | ¿Cuántos participantes? ¿Cómo se eligieron? ¿A quién representan? ¿Cuántos se perdieron? |
+| **Medidas** | ¿Se miden bien las variables? ¿Con instrumentos fiables y válidos? |
+| **Resultados** | ¿Se dan tamaños del efecto e intervalos, no solo valores *p*? ¿Se presentan todos los resultados planificados? |
+| **Conclusiones** | ¿Se siguen de los resultados? ¿Hablan de causa cuando el diseño no lo permite? |
+| **Contexto** | ¿Quién lo financió? ¿Hay conflictos de interés? ¿Hay datos y preregistro públicos? |
+
+: Preguntas para leer críticamente {#tbl-u9-preguntas}
+
+::: {.callout-important}
+## Asociación no es causa
+Un estudio observacional puede mostrar que dos variables van juntas (los estudiantes que usan más el móvil sacan peores notas), pero no que una cause la otra: puede haber una tercera variable (el cansancio, el interés por la materia) o la causalidad puede ir al revés. Solo los experimentos con asignación aleatoria permiten afirmar causas con confianza.
+:::
+
+## 3. Riesgo relativo y riesgo absoluto
+
+Una forma habitual de exagerar un resultado es informar solo del **riesgo relativo**. «El programa reduce un 50 % el abandono» suena impresionante; pero si el abandono baja del 2 % al 1 %, la diferencia absoluta es de **un punto porcentual**: hay que aplicar el programa a 100 estudiantes para evitar un abandono.
+
+```{r}
+riesgo_control <- 0.02      # abandono sin el programa
+riesgo_programa <- 0.01     # abandono con el programa
+c(reduccion_relativa = 1 - riesgo_programa / riesgo_control,
+  reduccion_absoluta = riesgo_control - riesgo_programa,
+  numero_necesario = 1 / (riesgo_control - riesgo_programa))
+```
+
+El **número necesario** (de tratar, de formar, de intervenir) es el inverso de la reducción absoluta: cuántas personas hay que exponer al programa para conseguir un caso más de beneficio.
+
+### Ejercicio C.1 {.unnumbered}
+
+Un estudio dice que una tutoría «reduce a la mitad» el suspenso: del 30 % al 15 %. ¿Cuántos estudiantes hay que tutorizar para evitar un suspenso?
+
+```{.r .huecos respuestas='["0.15"]'}
+1 / (0.30 - ______)
+```
+
+::: {.callout-tip collapse="true"}
+## Pista
+El riesgo con tutoría es el 15 %: `0.15`.
+:::
+
+::: {.webex-solution boton="Ver solución"}
+```{r}
+1 / (0.30 - 0.15)
+```
+
+Unos 7 estudiantes. Con la misma reducción relativa (50 %), el beneficio absoluto es mucho mayor aquí que en el ejemplo del abandono, porque el riesgo de partida es más alto.
+:::
+
+## Laboratorio: relativo frente a absoluto {#lab-u9-riesgo}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · cálculo en tu navegador
+:::
+
+Mueve el riesgo sin intervención y la reducción relativa que anuncia un titular. Observa cómo cambian la reducción absoluta y el número necesario.
+
+```{ojs}
+//| echo: false
+rango = window.Lab.rango
+viewof rc9 = rango("Riesgo sin intervención (%)", [0.5, 60], {step: 0.5, value: 2, formato: x => x.toString().replace(".", ",")})
+viewof rr9 = rango("Reducción relativa anunciada (%)", [5, 90], {value: 50})
+```
+
+```{ojs}
+//| echo: false
+{
+  const rt = rc9 * (1 - rr9 / 100), abs = rc9 - rt, nn = 100 / abs;
+  const f = x => x.toLocaleString("es-ES", {maximumFractionDigits: 1});
+  const d = html`<div role="status"></div>`;
+  d.innerHTML = `<p>Titular: «reduce el riesgo un <strong>${rr9} %</strong>».</p><ul><li>Riesgo con la intervención: <strong>${f(rt)} %</strong></li><li>Reducción absoluta: <strong>${f(abs)} puntos</strong></li><li>Número necesario: <strong>${Math.ceil(nn)}</strong> personas para evitar un caso</li></ul>
+    <p class="${abs >= 5 ? "lab-bien" : abs >= 1 ? "lab-medio" : "lab-mal"}">${abs >= 5 ? "Beneficio absoluto considerable." : abs >= 1 ? "Beneficio moderado: el titular lo hace parecer mayor." : "El titular exagera: el beneficio absoluto es muy pequeño."}</p>`;
+  return d;
+}
+```
+:::
+
+## 4. Señales de alarma
+
+- **Muestras muy pequeñas** con efectos enormes.
+- **Valores *p* justo por debajo de 0,05** y muchos análisis posibles sin preregistro.
+- **Subgrupos** o variables que aparecen solo en los resultados, sin estar en los objetivos.
+- **Conclusiones causales** o generalizaciones a «todos» desde un estudio observacional o una muestra particular.
+- **Ausencia de limitaciones** o de datos disponibles.
+- Publicación en una **revista dudosa** (Ampliación E).
+
+Una señal no invalida un estudio, pero obliga a leerlo con más cuidado y a buscar otros que lo confirmen. Ningún estudio aislado es definitivo: las revisiones sistemáticas (Ampliación A) resumen la evidencia del conjunto.
+
+## Casos prácticos resueltos
+
+::: {.callout-note appearance="simple" icon="false"}
+## Caso 1 · «Usar el móvil en clase baja la nota un punto»
+Un estudiante encuentra para su TFG un artículo con ese titular.
+
+1. **Diseño**: encuesta a 120 estudiantes de una universidad (observacional, transversal).
+2. **Resultado**: correlación de −0,25 entre uso del móvil y nota; el «punto» sale de comparar los extremos (quienes más y menos lo usan).
+3. **Conclusiones**: la discusión habla de «efecto del móvil», pero el diseño solo permite hablar de asociación.
+4. **Uso en el TFG**: lo cita como evidencia de una asociación modesta en una muestra concreta, junto a una revisión sistemática del tema, y señala sus limitaciones.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Caso 2 · Un experimento bien hecho
+Otro artículo asigna al azar a 400 estudiantes a clases con y sin móviles permitidos, mide la nota del examen sin que los correctores sepan el grupo, preregistró el análisis y comparte los datos. El efecto es pequeño pero consistente. Este diseño permite hablar de causa, aunque solo para ese contexto.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Aplica la tabla de preguntas de la sección 2 a un artículo de tu TFG.
+
+::: {.webex-solution boton="Ver solución"}
+Anota una respuesta breve para cada fila. Si no encuentras alguna información (cuántos participantes se perdieron, quién financió), su ausencia ya es un dato para tu valoración.
+:::
+
+**Intermedio.** Busca una noticia científica que dé un riesgo relativo y localiza el artículo original. ¿Cuál es la reducción absoluta?
+
+::: {.webex-solution boton="Ver solución"}
+Las cifras absolutas suelen estar en las tablas de resultados. Calcula la diferencia y el número necesario, y compara el tono de la noticia con el del artículo.
+:::
+
+**Avanzado.** Compara dos artículos sobre la misma pregunta con diseños distintos y explica cuál aporta evidencia más sólida y por qué.
+
+::: {.webex-solution boton="Ver solución"}
+Valora el diseño (experimental u observacional), el tamaño y la representatividad de la muestra, la calidad de las medidas, la transparencia y la coherencia entre resultados y conclusiones.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-u9-diseno titulo="¿Permite el diseño hablar de causa?" categorias="Sí, es experimental|No, es observacional"}
+- Se asigna al azar a los estudiantes a dos métodos de enseñanza → Sí, es experimental
+- Se encuesta a estudiantes sobre su uso de redes y su nota → No, es observacional
+- Se compara a quienes eligieron un curso con quienes no lo eligieron → No, es observacional
+- Se sortea qué grupos reciben tutoría y cuáles no → Sí, es experimental
+:::
+
+::: {.clasificar #ia-u9-alarma titulo="¿Señal de alarma o buena práctica?" categorias="Señal de alarma|Buena práctica"}
+- El análisis estaba preregistrado → Buena práctica
+- Un efecto enorme con 15 participantes → Señal de alarma
+- Los datos están disponibles en un repositorio → Buena práctica
+- La conclusión habla de causa en un estudio transversal → Señal de alarma
+:::
+
+## Errores frecuentes
+- **Leer solo el resumen** y citar el artículo como si se hubiera leído entero.
+- **Confundir significativo con importante**: un efecto puede ser estadísticamente significativo y muy pequeño.
+- **Aceptar las conclusiones de los autores** sin comprobar que se siguen de los resultados.
+- **Citar un único estudio** como si zanjara una cuestión.
+
+## Práctica
+
+Elige los tres artículos más importantes de tu TFG y haz una ficha de lectura crítica de cada uno con las preguntas de la sección 2.
+
+## Reto evaluable {#reto-u9}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto de la ampliación C · Una lectura crítica
+1. Elige un artículo empírico de tu área.
+2. Resume su pregunta, diseño, muestra y resultado principal.
+3. Evalúalo con la tabla de preguntas y las señales de alarma.
+4. Escribe un párrafo de cómo lo citarías en tu TFG, ajustando la fuerza de lo que afirmas a la evidencia.
+
+**Entrega:** un informe hecho con la [plantilla de entrega](plantillas/entrega_reto.qmd). Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. Para decidir si un artículo es relevante conviene empezar por {{< mcq "las referencias" "*el título y el resumen" "los agradecimientos" >}}
+2. Un estudio observacional permite afirmar que una variable causa otra. {{< torf false >}}
+3. Si el riesgo baja del 2 % al 1 %, la reducción relativa es del {{< fitb "50" >}} %
+4. En el mismo caso, la reducción absoluta es de {{< mcq "50 puntos" "*1 punto porcentual" "2 puntos" >}}
+5. El inverso de la reducción absoluta es el número {{< fitb "necesario" ignorecase=true >}}
+6. Un resultado significativo es siempre importante en la práctica. {{< torf false >}}
+7. La asignación aleatoria es lo que distingue a un experimento. {{< torf true >}}
+8. ¿Por qué no basta con un único estudio para responder a una pregunta?
+
+{{< longmcq "Porque los estudios siempre están mal hechos" "*Porque cualquier estudio aislado puede estar sesgado o no repetirse, y hay que valorar el conjunto de la evidencia" "Porque las revistas lo exigen" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- Luego figuras, métodos y discusión.
+- Solo asociación.
+- 1 − 1/2.
+- 2 − 1.
+- 1 / 0,01 = 100.
+- Puede ser un efecto muy pequeño.
+- Equilibra los grupos en todo lo demás.
+- Por eso existen las revisiones sistemáticas.
+:::
+
+## Recursos complementarios
+
+| Recurso | Para qué sirve |
+|---|---|
+| [CASP](https://casp-uk.net/casp-tools-checklists/) | Listas de comprobación para leer críticamente distintos tipos de estudios |
+| [Red EQUATOR](https://www.equator-network.org/) | Guías sobre qué debe informar cada tipo de estudio |
+| [Biblioteca UC3M](https://www.uc3m.es/biblioteca) | Apoyo para encontrar y evaluar fuentes para el TFG |

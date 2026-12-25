@@ -1,0 +1,252 @@
+# Ampliación F. Tu identidad digital como investigador o investigadora {#sec-u12}
+
+::: {.callout-note appearance="default"}
+## Objetivos
+- Crear y mantener un identificador ORCID y los perfiles académicos más útiles.
+- Normalizar tu nombre de autor y tu afiliación para que tu trabajo se atribuya correctamente.
+- Gestionar tu presencia en la web académica con criterio: qué compartir, dónde y cómo.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Glosario de la unidad
+[Identidad digital](92-glosario.qmd#gl-identidad) · [ORCID](92-glosario.qmd#gl-orcid) · [Firma científica](92-glosario.qmd#gl-firma) · [Perfil académico](92-glosario.qmd#gl-perfil) · [Índice h](92-glosario.qmd#gl-indice-h)
+:::
+
+::: {.callout-tip appearance="simple" icon="false"}
+## Descargas
+[Plantilla de entrega del reto (.qmd)](plantillas/entrega_reto.qmd){.btn .btn-outline-primary .btn-sm download="entrega_reto.qmd"}
+:::
+
+## Lectura obligatoria
+
+::: {.lectura}
+Haak, L. L.; Fenner, M.; Paglione, L.; Pentz, E.; Ratner, H. (2012). [ORCID: A system to uniquely identify researchers](https://doi.org/10.1087/20120404). *Learned Publishing*, 25(4), 259-264.
+:::
+
+### Lecturas complementarias {.unnumbered}
+
+- @vannoorden2014 — Encuesta de *Nature* sobre cómo usan los investigadores las redes académicas y para qué.
+
+## 1. Por qué importa desde el TFG
+
+En cuanto presentas un póster, publicas un artículo o depositas tu TFG, empiezas a tener una **identidad digital** académica: lo que encuentran sobre ti los buscadores, las bases de datos y las personas que podrían colaborar contigo, contratarte o evaluarte. Gestionarla bien evita dos problemas frecuentes: que tus trabajos se atribuyan a otra persona con tu mismo nombre, o que tu producción aparezca dividida en varios perfiles.
+
+## 2. ORCID: tu identificador para siempre
+
+**ORCID** asigna a cada persona un identificador único y permanente de 16 caracteres (por ejemplo, `0000-0001-7845-9506`) que no cambia aunque cambies de nombre, de institución o de país [@haak2012]. Muchas revistas lo piden al enviar un artículo y las agencias lo usan para conectar currículos y convocatorias.
+
+| Paso | Cómo |
+|---|---|
+| **Registrarte** | En orcid.org, con un correo que conserves (no solo el de estudiante) |
+| **Completar** | Afiliación con su identificador, formación, palabras clave |
+| **Conectar** | Autoriza a Crossref y DataCite para que añadan tus publicaciones y datos automáticamente |
+| **Usar** | Incluye tu ORCID en cada envío, póster, CV y firma de correo |
+| **Visibilidad** | Decide qué datos son públicos |
+
+: Primeros pasos con ORCID {#tbl-u12-orcid}
+
+## 3. Una firma normalizada
+
+Firma siempre igual. Las bases de datos agrupan mejor los trabajos si usas una forma estable de tu nombre y de tu afiliación. En España, con dos apellidos, es frecuente unirlos con un guion para que no se tome el primero como segundo nombre:
+
+| Forma | Problema |
+|---|---|
+| P. Sánchez | Ambigua: miles de personas |
+| Pablo Sánchez Núñez | Algunas bases indexan «Núñez, P. S.» |
+| **Pablo Sánchez-Núñez** | Recomendada: el guion mantiene juntos los apellidos |
+
+: Formas de firma {#tbl-u12-firma}
+
+La afiliación también debe normalizarse: usa siempre el nombre oficial de la universidad (por ejemplo, «Universidad Carlos III de Madrid»), el departamento y, si es posible, el identificador ROR de la institución.
+
+## 4. Perfiles académicos
+
+| Perfil | Qué ofrece | Ten en cuenta |
+|---|---|---|
+| **ORCID** | Identificador y registro de tu actividad | Imprescindible; lo usan revistas y agencias |
+| **Google Scholar** | Visibilidad y recuento de citas | Revisa que no incluya trabajos ajenos; sus cifras no son auditadas |
+| **Repositorio institucional** (e-Archivo) | Acceso abierto a tus trabajos | Deposita tu TFG y tus artículos |
+| **Portal de investigación de la universidad** | Perfil institucional | Lo alimenta la universidad |
+| **Redes académicas** (ResearchGate, Academia.edu) | Contactos y difusión | Empresas privadas; comprueba los derechos antes de subir PDFs (Ampliación D) |
+| **Web personal** | Control total de tu presentación | Requiere mantenimiento |
+
+: Perfiles académicos {#tbl-u12-perfiles}
+
+@vannoorden2014 encontró que muchos investigadores usan estas redes sobre todo para que los contacten o para seguir el trabajo de colegas, más que para debatir. Elige pocos perfiles y mantenlos actualizados: un perfil abandonado da peor imagen que no tenerlo.
+
+## 5. Indicadores de tu perfil
+
+Los perfiles muestran indicadores como el **índice h**: el mayor número *h* tal que tienes *h* trabajos con al menos *h* citas cada uno.
+
+```{r}
+citas <- c(25, 12, 9, 6, 4, 3, 1, 0)
+orden <- sort(citas, decreasing = TRUE)
+sum(orden >= seq_along(orden))     # índice h
+```
+
+### Ejercicio F.1 {.unnumbered}
+
+Calcula el índice h de una persona con estas citas: 10, 8, 5, 4, 3.
+
+```{.r .huecos respuestas='[">="]'}
+orden <- sort(c(10, 8, 5, 4, 3), decreasing = TRUE)
+sum(orden ______ seq_along(orden))
+```
+
+::: {.callout-tip collapse="true"}
+## Pista
+Un trabajo cuenta si tiene **al menos** tantas citas como su posición: `>=`.
+:::
+
+::: {.webex-solution boton="Ver solución"}
+```{r}
+orden <- sort(c(10, 8, 5, 4, 3), decreasing = TRUE)
+sum(orden >= seq_along(orden))
+```
+
+4. El índice h depende de la edad académica y del campo, y cada base lo calcula con distinta cobertura: Google Scholar suele dar valores más altos que Scopus o Web of Science. No compares índices de personas de áreas o etapas distintas.
+:::
+
+## Laboratorio: revisa tu identidad digital {#lab-u12-perfil}
+
+::: {.laboratorio}
+::: {.laboratorio-etiqueta}
+Laboratorio · se ejecuta en tu navegador; lo que marcas no sale de él
+:::
+
+Marca lo que ya tienes. El laboratorio te sugiere el siguiente paso.
+
+```{ojs}
+//| echo: false
+{
+  const items = [
+    ["Tengo un ORCID", "Crea tu ORCID en orcid.org: lleva cinco minutos."],
+    ["Mi ORCID tiene mi afiliación y está conectado con Crossref", "Completa tu ORCID y autoriza la importación desde Crossref."],
+    ["Firmo siempre con la misma forma de mi nombre", "Elige una firma normalizada (con guion entre apellidos) y úsala siempre."],
+    ["Uso siempre el nombre oficial de mi institución", "Normaliza tu afiliación en todos tus trabajos."],
+    ["Mis trabajos están en el repositorio institucional", "Deposita tu TFG y tus artículos en e-Archivo u otro repositorio."],
+    ["He revisado mi perfil de Google Scholar (o no tengo)", "Revisa que tu perfil no incluya trabajos ajenos."],
+    ["Mi CV incluye mi ORCID y enlaces a mis perfiles", "Añade tu ORCID y tus perfiles al CV y a tu firma de correo."]
+  ];
+  const caja = html`<div></div>`;
+  const fs = document.createElement("fieldset");
+  fs.innerHTML = `<legend>Lo que ya tengo</legend>` + items.map(([t], i) => `<div class="form-check"><input class="form-check-input" type="checkbox" id="u12-${i}"><label class="form-check-label" style="margin-left:.4rem" for="u12-${i}">${t}</label></div>`).join("");
+  const out = document.createElement("div"); out.setAttribute("role", "status");
+  const pinta = () => {
+    const falta = items.filter((_, i) => !fs.querySelector(`#u12-${i}`).checked);
+    out.innerHTML = falta.length ? `<p class="${falta.length <= 2 ? "lab-medio" : "lab-mal"}"><strong>${items.length - falta.length} de ${items.length}</strong>. Siguiente paso: ${falta[0][1]}</p>` : `<p class="lab-bien"><strong>${items.length} de ${items.length}</strong>. Tu identidad digital está en orden; revísala una vez al año.</p>`;
+  };
+  fs.addEventListener("change", pinta); pinta();
+  caja.append(fs, out);
+  return caja;
+}
+```
+:::
+
+## Casos prácticos resueltos
+
+::: {.callout-note appearance="simple" icon="false"}
+## Caso 1 · Dos personas con el mismo nombre
+Una doctoranda descubre que su perfil de Google Scholar incluye artículos de medicina de otra persona con su mismo nombre. Elimina los trabajos ajenos, desactiva la actualización automática para revisar los nuevos antes de añadirlos, completa su ORCID y empieza a firmar con sus dos apellidos unidos por un guion.
+:::
+
+::: {.callout-note appearance="simple" icon="false"}
+## Caso 2 · Preparar la candidatura a un contrato predoctoral
+Un estudiante de máster que solicita un contrato predoctoral crea su ORCID, deposita su TFM en el repositorio con licencia CC BY, añade el enlace a su CV y prepara un perfil breve en la web del grupo de investigación. La comisión puede comprobar fácilmente su trabajo.
+:::
+
+## Ejercicios graduados
+
+**Básico.** Crea tu ORCID (si no lo tienes) y añade tu formación y afiliación.
+
+::: {.webex-solution boton="Ver solución"}
+Usa un correo personal además del institucional para no perder el acceso al cambiar de universidad. Decide qué datos son públicos.
+:::
+
+**Intermedio.** Busca tu nombre en Google y en Google Scholar. ¿Qué aparece? ¿Qué te gustaría que apareciera?
+
+::: {.webex-solution boton="Ver solución"}
+Anota lo que encuentras en la primera página y si es correcto. Si no aparece nada académico, un perfil de ORCID y el depósito de tu TFG suelen ser lo primero que indexan los buscadores.
+:::
+
+**Avanzado.** Escribe una biografía académica de 80 palabras para tu perfil y la firma normalizada que usarás.
+
+::: {.webex-solution boton="Ver solución"}
+Incluye tu etapa (estudiante de máster, doctoranda), institución, tema de investigación en una frase, un logro relevante y tu ORCID. Escríbela en tercera persona para perfiles y presentaciones.
+:::
+
+## Actividades
+
+::: {.clasificar #ia-u12-perfil titulo="¿Buena práctica de identidad digital?" categorias="Buena práctica|Mala práctica"}
+- Firmar unas veces con un apellido y otras con dos → Mala práctica
+- Incluir el ORCID al enviar un artículo → Buena práctica
+- Subir a una red académica el PDF de la editorial sin comprobar los derechos → Mala práctica
+- Revisar una vez al año los perfiles académicos → Buena práctica
+:::
+
+::: {.ordenar #ia-u12-pasos titulo="Ordena los primeros pasos de tu identidad digital"}
+1. Crear tu ORCID
+2. Completarlo con tu afiliación y formación
+3. Conectarlo con Crossref y DataCite
+4. Depositar tus trabajos en el repositorio
+5. Añadir el ORCID a tu CV y a tus envíos
+:::
+
+## Errores frecuentes
+- **Registrar el ORCID solo con el correo de estudiante** y perder el acceso al terminar.
+- **Tener varios ORCID** o perfiles duplicados.
+- **Dejar que Google Scholar añada automáticamente** trabajos ajenos.
+- **Abrir muchos perfiles** y no mantener ninguno.
+
+## Práctica
+
+Revisa tu identidad digital con el laboratorio de esta unidad y completa los dos primeros pasos que te falten.
+
+## Reto evaluable {#reto-u12}
+
+::: {.callout-important appearance="simple" icon="false"}
+## Reto de la ampliación F · Tu identidad digital
+1. Crea o completa tu ORCID y define tu firma normalizada y tu afiliación.
+2. Revisa tus perfiles académicos y corrige los errores.
+3. Escribe una biografía académica breve.
+4. Explica qué perfiles mantendrás y cómo los actualizarás.
+
+**Entrega:** un informe hecho con la [plantilla de entrega](plantillas/entrega_reto.qmd), sin datos personales que no quieras compartir. Este reto **no tiene solución en el libro**.
+:::
+
+## Autoevaluación
+
+Responde a todas las preguntas y pulsa **Mostrar respuestas**. No cuenta para la nota.
+
+::: {.webex-check .webex-box}
+1. El identificador permanente de investigadores de 16 caracteres es {{< fitb "ORCID" ignorecase=true >}}
+2. El ORCID cambia si cambias de universidad. {{< torf false >}}
+3. Para mantener juntos los dos apellidos en las bases de datos se recomienda {{< mcq "usar solo el primero" "*unirlos con un guion" "usar solo iniciales" >}}
+4. Google Scholar puede incluir en tu perfil trabajos de otras personas con tu nombre. {{< torf true >}}
+5. Si tienes 5 trabajos con 10, 8, 5, 4 y 3 citas, tu índice h es {{< fitb "4" >}}
+6. Los índices h de personas de campos distintos son directamente comparables. {{< torf false >}}
+7. Subir a una red académica el PDF de la editorial siempre está permitido. {{< torf false >}}
+8. ¿Qué es mejor para tu identidad digital?
+
+{{< longmcq "Abrir perfiles en todas las redes posibles" "*Tener pocos perfiles completos, coherentes y actualizados" "No tener ningún perfil" >}}
+:::
+
+::: {.webex-solution boton="Ver explicaciones"}
+- *Open Researcher and Contributor ID*.
+- Es para siempre.
+- Así no se toma el primer apellido como segundo nombre.
+- Hay que revisarlo.
+- 4 trabajos con al menos 4 citas.
+- Dependen del campo y de la edad académica.
+- Depende de los derechos cedidos.
+- Un perfil abandonado da mala imagen.
+:::
+
+## Recursos complementarios
+
+| Recurso | Para qué sirve |
+|---|---|
+| [ORCID](https://orcid.org/) | Crear y gestionar tu identificador |
+| [Google Scholar Profiles](https://scholar.google.com/intl/es/scholar/citations.html) | Crear un perfil con tus publicaciones |
+| [e-Archivo UC3M](https://e-archivo.uc3m.es/) | Depositar tus trabajos en abierto |
+| [ROR](https://ror.org/) | Identificador de tu institución |

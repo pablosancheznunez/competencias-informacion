@@ -3,3 +3,5 @@ Carpeta de datos del libro (los ejercicios definen sus datos en el propio códig
 busqueda.csv: 70 registros simulados de una búsqueda bibliográfica en Scopus, Web of Science y Dialnet, con duplicados (DOI escritos de distintas formas) y las decisiones de cribado, para la ampliación A. Los DOI usan el prefijo de pruebas 10.5555 y no existen.
 
 encuesta.csv: encuesta simulada (semilla 2030) a 80 estudiantes ficticios con identificador seudonimizado, edad, grado, horas diarias de móvil y nota media, con algunos valores perdidos, para la ampliación B.
+imagenes.csv: diez imágenes ficticias con su autor y su licencia, para la ampliación D.
+revistas.csv: seis revistas ficticias con su indexación, tasa de publicación (APC), días hasta la aceptación y tipo de editorial, para la ampliación E.

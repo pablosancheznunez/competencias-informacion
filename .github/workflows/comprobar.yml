@@ -49,21 +49,21 @@ jobs:
         run: quarto render
 
       - name: Actividades interactivas
-        run: python herramientas/pruebas/interactivos.py _book index.html 00-r-en-el-libro.html 01-fuentes.html 02-recuperacion.html 03-etica-plagio.html 04-referencias.html 05-ia-fundamentos.html 06-ia-etica.html 07-revision.html 08-datos-fair.html 90-citas.html 93-listas.html 94-verificacion.html 91-guia-docente.html 92-glosario.html
+        run: python herramientas/pruebas/interactivos.py _book index.html 00-r-en-el-libro.html 01-fuentes.html 02-recuperacion.html 03-etica-plagio.html 04-referencias.html 05-ia-fundamentos.html 06-ia-etica.html 07-revision.html 08-datos-fair.html 09-lectura-critica.html 10-derechos.html 11-revistas.html 12-identidad.html 90-citas.html 93-listas.html 94-verificacion.html 91-guia-docente.html 92-glosario.html
 
       - name: Preguntas de autoevaluación
-        run: python herramientas/pruebas/autoevaluacion.py _book index.html 00-r-en-el-libro.html 01-fuentes.html 02-recuperacion.html 03-etica-plagio.html 04-referencias.html 05-ia-fundamentos.html 06-ia-etica.html 07-revision.html 08-datos-fair.html 90-citas.html 93-listas.html 94-verificacion.html 91-guia-docente.html 92-glosario.html
+        run: python herramientas/pruebas/autoevaluacion.py _book index.html 00-r-en-el-libro.html 01-fuentes.html 02-recuperacion.html 03-etica-plagio.html 04-referencias.html 05-ia-fundamentos.html 06-ia-etica.html 07-revision.html 08-datos-fair.html 09-lectura-critica.html 10-derechos.html 11-revistas.html 12-identidad.html 90-citas.html 93-listas.html 94-verificacion.html 91-guia-docente.html 92-glosario.html
 
       - name: Accesibilidad (axe-core, WCAG 2.1 AA)
         env:
           AXE_JS: node_modules/axe-core/axe.min.js
-        run: python herramientas/pruebas/accesibilidad.py _book index.html 00-r-en-el-libro.html 01-fuentes.html 02-recuperacion.html 03-etica-plagio.html 04-referencias.html 05-ia-fundamentos.html 06-ia-etica.html 07-revision.html 08-datos-fair.html 90-citas.html 93-listas.html 94-verificacion.html 91-guia-docente.html 92-glosario.html
+        run: python herramientas/pruebas/accesibilidad.py _book index.html 00-r-en-el-libro.html 01-fuentes.html 02-recuperacion.html 03-etica-plagio.html 04-referencias.html 05-ia-fundamentos.html 06-ia-etica.html 07-revision.html 08-datos-fair.html 09-lectura-critica.html 10-derechos.html 11-revistas.html 12-identidad.html 90-citas.html 93-listas.html 94-verificacion.html 91-guia-docente.html 92-glosario.html
 
       - name: Accesibilidad en modo oscuro
         env:
           AXE_JS: node_modules/axe-core/axe.min.js
           MODO: oscuro
-        run: python herramientas/pruebas/accesibilidad.py _book index.html 00-r-en-el-libro.html 01-fuentes.html 02-recuperacion.html 03-etica-plagio.html 04-referencias.html 05-ia-fundamentos.html 06-ia-etica.html 07-revision.html 08-datos-fair.html 90-citas.html 93-listas.html 94-verificacion.html 91-guia-docente.html 92-glosario.html
+        run: python herramientas/pruebas/accesibilidad.py _book index.html 00-r-en-el-libro.html 01-fuentes.html 02-recuperacion.html 03-etica-plagio.html 04-referencias.html 05-ia-fundamentos.html 06-ia-etica.html 07-revision.html 08-datos-fair.html 09-lectura-critica.html 10-derechos.html 11-revistas.html 12-identidad.html 90-citas.html 93-listas.html 94-verificacion.html 91-guia-docente.html 92-glosario.html
 
       - uses: actions/upload-artifact@v4
         if: always()
